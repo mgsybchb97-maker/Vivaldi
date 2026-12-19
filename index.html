@@ -7,19 +7,19 @@
   <style>
     :root {
       --green: #133224;
-      --green-dark: #0c2218;
-      --green-soft: #1b4431;
-      --cream: #faf6ee;
-      --cream-dark: #f0e8d7;
-      --surface: #ffffff;
-      --gold: #c8a96b;
-      --gold-light: #e5cb94;
-      --gold-dark: #9a7b3e;
+      --green-dark: #0c1f16;
+      --green-soft: #1d4634;
+      --cream: #FAF6EE;
+      --cream-dark: #F1E9D9;
+      --surface: #FFFFFF;
+      --gold: #C8A96B;
+      --gold-light: #E5CB94;
+      --gold-dark: #9B7B3C;
       --text: #133224;
-      --text-muted: #466153;
+      --text-muted: #4A6356;
       --border: rgba(200, 169, 107, 0.48);
-      --shadow: 0 10px 30px rgba(19, 50, 36, 0.08);
-      --radius: 10px;
+      --shadow: 0 10px 28px rgba(19, 50, 36, 0.08);
+      --radius: 12px;
       --serif: Georgia, "Times New Roman", "Palatino Linotype", serif;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
@@ -33,17 +33,16 @@
       font-family: var(--sans);
       line-height: 1.55;
       overflow-x: hidden;
-      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* Strictly prevent iOS automatic zoom on inputs */
+    /* Prevent iOS auto-zoom on form controls */
     input, select, textarea {
       font-size: 16px !important;
       font-family: var(--sans);
       color: var(--text);
     }
 
-    /* Strict SVG safety rules so icons never render oversized */
+    /* Strict SVG sizing rules */
     svg {
       display: inline-block;
       flex-shrink: 0;
@@ -53,32 +52,25 @@
     }
     .logo-svg-header { width: 40px; height: 40px; max-width: 40px; max-height: 40px; }
     .logo-svg-footer { width: 36px; height: 36px; max-width: 36px; max-height: 36px; }
-    .icon-sm { width: 18px; height: 18px; max-width: 18px; max-height: 18px; }
     .icon-md { width: 22px; height: 22px; max-width: 22px; max-height: 22px; }
 
     /* Utilities */
-    .container { width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 18px; }
     .hidden { display: none !important; }
     .serif { font-family: var(--serif); }
-    .gold-text { color: var(--gold); }
-    .gold-gradient {
-      background: linear-gradient(135deg, #d7bc83 0%, #f1deb4 50%, #b4924f 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    @media (max-width: 768px) { .container { padding: 0 16px; } }
 
-    /* Announcement Bar */
+    /* Top Announcement Bar */
     .announcement-bar {
       background: var(--green-dark);
       color: var(--gold-light);
       text-align: center;
       font-family: var(--serif);
       font-style: italic;
-      font-size: clamp(14px, 1.8vw, 17px);
+      font-size: clamp(13.5px, 1.8vw, 16px);
       letter-spacing: 0.08em;
-      padding: 12px 18px;
-      border-bottom: 1.5px solid rgba(200, 169, 107, 0.45);
+      padding: 11px 16px;
+      border-bottom: 1.5px solid rgba(200, 169, 107, 0.5);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -87,50 +79,45 @@
     .announcement-ornament {
       color: var(--gold);
       font-style: normal;
-      font-size: 13px;
-      opacity: 0.9;
+      font-size: 12px;
     }
 
-    /* Sticky Header */
+    /* Sticky Header (Symmetrical 3-Column Grid) */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(250, 246, 238, 0.96);
+      background: rgba(250, 246, 238, 0.97);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(200, 169, 107, 0.42);
+      border-bottom: 1px solid var(--gold);
     }
     .header-inner {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 14px 40px;
       display: grid;
-      grid-template-columns: 1fr auto;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 16px;
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      min-height: 76px;
-      padding: 14px 40px;
-    }
-    @media (min-width: 1024px) {
-      .header-inner {
-        grid-template-columns: 1fr auto 1fr;
-      }
+      min-height: 74px;
     }
     @media (max-width: 768px) {
       .header-inner {
-        padding: 12px 18px;
-        min-height: 68px;
+        padding: 12px 16px;
+        grid-template-columns: 1fr auto;
+        min-height: 66px;
       }
     }
     .brand-link {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 12px;
       text-decoration: none;
-      color: inherit;
-      flex-shrink: 0;
+      color: var(--green);
       justify-self: start;
+      flex-shrink: 0;
     }
     .brand-badge {
       width: 44px;
@@ -145,11 +132,25 @@
       flex-shrink: 0;
     }
     .brand-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .brand-title { font-family: var(--serif); font-weight: 700; font-size: 19px; letter-spacing: 0.14em; color: var(--green); line-height: 1.05; }
-    .brand-sub { font-size: 9px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--green); margin-top: 2px; }
+    .brand-title {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 19px;
+      letter-spacing: 0.14em;
+      color: var(--green);
+      line-height: 1.05;
+    }
+    .brand-sub {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-top: 2px;
+    }
 
     .nav-links {
-      display: none;
+      display: flex;
       align-items: center;
       justify-content: center;
       gap: 28px;
@@ -158,22 +159,21 @@
     }
     .nav-links a {
       text-decoration: none;
-      color: var(--text);
+      color: var(--green);
       font-size: 13.5px;
       font-weight: 500;
       letter-spacing: 0.03em;
-      white-space: nowrap;
       transition: color 0.2s ease;
     }
     .nav-links a:hover { color: var(--gold-dark); }
-    @media (min-width: 1024px) { .nav-links { display: flex; } }
+    @media (max-width: 900px) { .nav-links { gap: 16px; } }
+    @media (max-width: 768px) { .nav-links { display: none; } }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
       justify-self: end;
+      flex-shrink: 0;
     }
 
     /* Buttons */
@@ -182,54 +182,69 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 9px 16px;
+      padding: 9px 18px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: transform 0.15s ease, opacity 0.2s ease, background-color 0.2s ease;
       text-decoration: none;
       white-space: nowrap;
+      line-height: 1.2;
+      transition: transform 0.15s ease, background-color 0.2s ease, opacity 0.2s ease;
     }
     .btn:active { transform: scale(0.97); }
-    .btn-primary { background: var(--green); color: #faf6ee; border-color: var(--gold); }
+    .btn-primary { background: var(--green); color: #FAF6EE; border-color: var(--gold); }
     .btn-primary:hover { background: var(--green-dark); }
     .btn-gold { background: var(--gold); color: var(--green-dark); border-color: var(--gold-light); }
     .btn-gold:hover { background: var(--gold-light); }
-    .btn-outline { background: transparent; color: var(--text); border-color: var(--border); }
+    .btn-outline { background: transparent; color: var(--green); border-color: var(--border); }
     .btn-outline:hover { background: var(--cream-dark); }
+    .btn-ghost-light {
+      background: rgba(12, 31, 22, 0.42);
+      color: #FAF6EE;
+      border-color: rgba(229, 203, 148, 0.8);
+      backdrop-filter: blur(4px);
+    }
+    .btn-ghost-light:hover { background: rgba(12, 31, 22, 0.68); }
     .btn-danger { background: transparent; color: #b91c1c; border-color: rgba(185, 28, 28, 0.45); }
     .btn-danger:hover { background: rgba(185, 28, 28, 0.08); }
     .btn-icon { width: 38px; height: 38px; padding: 0; border-radius: 50%; }
 
-    /* Hero Slider */
+    /* =======================================================
+       HERO SLIDER — NO CENTERED BOX, FULL BRIGHTNESS IMAGE
+       ======================================================= */
     .hero-section {
       position: relative;
-      background: var(--green-dark);
-      color: #faf6ee;
-      min-height: 460px;
+      background: linear-gradient(145deg, #133224 0%, #1d4634 55%, #0e261b 100%);
+      color: #FAF6EE;
+      height: clamp(420px, 60vh, 580px);
       overflow: hidden;
       touch-action: pan-y;
       user-select: none;
       -webkit-user-select: none;
       cursor: grab;
     }
-    .hero-section:active {
-      cursor: grabbing;
-    }
+    .hero-section:active { cursor: grabbing; }
+
     .slide {
       position: absolute;
       inset: 0;
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding: 40px 24px 62px;
+      padding: 0 24px 48px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.6s ease;
+      transition: opacity 0.55s ease;
     }
     .slide.active { opacity: 1; pointer-events: auto; z-index: 2; }
+
+    .slide-bg-fallback {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 30%, #245740 0%, #133224 58%, #0c1f16 100%);
+    }
     .slide-bg {
       position: absolute;
       inset: 0;
@@ -239,107 +254,71 @@
       object-position: center;
       opacity: 1;
     }
-    .slide-overlay {
+
+    /* Subtle bottom 35% scrim ONLY — upper 65% completely unobstructed */
+    .slide-scrim {
       position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(10, 26, 18, 0.72) 0%, rgba(10, 26, 18, 0.18) 45%, rgba(10, 26, 18, 0.05) 100%);
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 45%;
+      pointer-events: none;
+      background: linear-gradient(
+        to top,
+        rgba(12, 31, 22, 0.78) 0%,
+        rgba(12, 31, 22, 0.25) 45%,
+        transparent 100%
+      );
     }
-    .hero-card {
+
+    /* No card, no box, no border, no backdrop in the center */
+    .hero-content {
       position: relative;
       z-index: 3;
       max-width: 780px;
       width: 100%;
       text-align: center;
-      padding: 12px 20px;
-      background: transparent;
-      border: none;
-      box-shadow: none;
     }
-    .hero-eyebrow {
+    .hero-badge {
       display: inline-block;
-      font-size: 10px;
-      letter-spacing: 0.28em;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
       color: var(--gold-light);
-      border: 1px solid rgba(200, 169, 107, 0.72);
-      background: rgba(12, 34, 24, 0.35);
-      backdrop-filter: blur(4px);
-      padding: 5px 14px;
+      padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 12px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(229, 203, 148, 0.65);
+      background: rgba(12, 31, 22, 0.32);
+      margin-bottom: 10px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
     }
     .hero-title {
       font-family: var(--serif);
-      font-size: clamp(30px, 5vw, 56px);
-      letter-spacing: 0.08em;
-      margin: 0;
-      line-height: 1.1;
-      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.72);
-      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.55));
-    }
-    .hero-subtitle {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: clamp(16px, 2.2vw, 22px);
-      color: #faf6ee;
-      margin: 10px auto 20px;
-      max-width: 600px;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
-    }
-    .slide.active { opacity: 1; pointer-events: auto; z-index: 2; }
-    .slide-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.42;
-    }
-    .slide-overlay {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at center, rgba(19, 50, 36, 0.45), rgba(12, 34, 24, 0.88));
-    }
-    .hero-card {
-      position: relative;
-      z-index: 3;
-      max-width: 760px;
-      width: 100%;
-      text-align: center;
-      padding: 34px 28px;
-      border: 1.5px solid rgba(200, 169, 107, 0.72);
-      background: rgba(19, 50, 36, 0.68);
-      backdrop-filter: blur(4px);
-      border-radius: 12px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-    }
-    .hero-eyebrow {
-      display: inline-block;
-      font-size: 10px;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--gold-light);
-      border: 1px solid rgba(200, 169, 107, 0.55);
-      padding: 5px 14px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    .hero-title {
-      font-family: var(--serif);
-      font-size: clamp(28px, 5vw, 54px);
-      letter-spacing: 0.08em;
+      font-size: clamp(28px, 4.6vw, 52px);
+      font-weight: 700;
+      letter-spacing: 0.06em;
       margin: 0;
       line-height: 1.12;
+      color: #F7E8C3;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.75);
     }
     .hero-subtitle {
       font-family: var(--serif);
       font-style: italic;
-      font-size: clamp(16px, 2.2vw, 21px);
-      color: rgba(250, 246, 238, 0.92);
-      margin: 14px auto 24px;
-      max-width: 580px;
+      font-size: clamp(15px, 2vw, 20px);
+      color: #FAF6EE;
+      margin: 8px auto 18px;
+      max-width: 600px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
     }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
     .slider-arrow {
       position: absolute;
       top: 50%;
@@ -348,21 +327,22 @@
       width: 42px;
       height: 42px;
       border-radius: 50%;
-      border: 1px solid rgba(200, 169, 107, 0.65);
-      background: rgba(12, 34, 24, 0.7);
+      border: 1px solid rgba(229, 203, 148, 0.75);
+      background: rgba(12, 31, 22, 0.45);
       color: var(--gold-light);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.2s;
+      transition: background 0.2s, color 0.2s;
     }
     .slider-arrow:hover { background: var(--gold); color: var(--green-dark); }
-    .slider-arrow.prev { left: 14px; }
-    .slider-arrow.next { right: 14px; }
+    .slider-arrow.prev { left: 16px; }
+    .slider-arrow.next { right: 16px; }
+
     .slider-dots {
       position: absolute;
-      bottom: 18px;
+      bottom: 16px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 10;
@@ -370,11 +350,11 @@
       gap: 8px;
     }
     .slider-dot {
-      height: 8px;
-      width: 8px;
+      height: 7px;
+      width: 7px;
       border-radius: 999px;
       border: none;
-      background: rgba(200, 169, 107, 0.42);
+      background: rgba(250, 246, 238, 0.45);
       cursor: pointer;
       padding: 0;
       transition: width 0.25s, background 0.25s;
@@ -383,12 +363,35 @@
 
     /* Sections */
     .section { padding: 56px 0; }
-    .section-alt { background: var(--cream-dark); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-alt {
+      background: var(--cream-dark);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
     .section-header { text-align: center; max-width: 680px; margin: 0 auto 30px; }
-    .section-title { font-family: var(--serif); font-size: clamp(26px, 3.6vw, 38px); margin: 0 0 8px; color: var(--text); }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(26px, 3.6vw, 38px);
+      margin: 0 0 8px;
+      color: var(--green);
+    }
     .section-desc { margin: 0; color: var(--text-muted); font-size: 15px; }
-    .gold-rule { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 12px auto 0; max-width: 220px; }
-    .gold-rule::before, .gold-rule::after { content: ""; flex: 1; height: 1px; background: var(--gold); opacity: 0.65; }
+    .gold-rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 12px auto 0;
+      max-width: 200px;
+      color: var(--gold-dark);
+    }
+    .gold-rule::before, .gold-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.7;
+    }
 
     /* Filter & View Toolbar */
     .toolbar {
@@ -399,25 +402,24 @@
       gap: 12px;
       margin-bottom: 24px;
     }
-    .filter-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
     .filter-tab {
-      padding: 8px 14px;
+      padding: 9px 16px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: transparent;
-      color: var(--text);
+      color: var(--green);
       font-size: 13px;
       font-weight: 600;
+      line-height: 1.25;
+      white-space: nowrap;
+      flex-shrink: 0;
       cursor: pointer;
       transition: all 0.2s;
     }
     .filter-tab.active, .filter-tab:hover {
       background: var(--green);
-      color: #faf6ee;
+      color: #FAF6EE;
       border-color: var(--gold);
     }
     .view-toggle {
@@ -430,26 +432,22 @@
     .view-btn {
       border: none;
       background: transparent;
-      color: var(--text);
+      color: var(--green);
       padding: 6px 14px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
-    .view-btn.active { background: var(--green); color: #faf6ee; }
+    .view-btn.active { background: var(--green); color: #FAF6EE; }
 
-    /* Product Grid & List */
+    /* Product Cards & List */
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
       gap: 20px;
     }
-    .products-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .products-list { display: flex; flex-direction: column; gap: 12px; }
     .product-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -462,7 +460,7 @@
     }
     .product-card:hover { transform: translateY(-3px); border-color: var(--gold); }
     .product-thumb {
-      height: 180px;
+      height: 185px;
       background: linear-gradient(135deg, var(--green) 0%, var(--green-soft) 100%);
       display: flex;
       align-items: center;
@@ -472,12 +470,12 @@
       border-bottom: 1px solid var(--border);
     }
     .product-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .product-emoji { font-size: 46px; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.28)); }
+    .product-emoji { font-size: 46px; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.28)); }
     .product-badge {
       position: absolute;
       top: 10px;
       left: 10px;
-      background: rgba(12, 34, 24, 0.85);
+      background: rgba(12, 31, 22, 0.85);
       color: var(--gold-light);
       font-size: 10px;
       font-weight: 600;
@@ -486,24 +484,42 @@
       border: 1px solid rgba(200, 169, 107, 0.5);
     }
     .product-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
-    .product-name { font-family: var(--serif); font-size: 20px; font-weight: 700; margin: 0 0 6px; color: var(--text); }
+    .product-name { font-family: var(--serif); font-size: 19px; font-weight: 700; margin: 0 0 6px; color: var(--green); }
     .product-desc { font-size: 13px; color: var(--text-muted); margin: 0 0 14px; flex: 1; }
-    .product-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid rgba(200, 169, 107, 0.25); }
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(200, 169, 107, 0.28);
+    }
     .product-price { font-weight: 700; font-size: 13px; color: var(--gold-dark); }
 
-    /* List Mode Overrides */
     .products-list .product-card { flex-direction: row; align-items: center; }
-    .products-list .product-thumb { width: 96px; height: 96px; flex-shrink: 0; border-bottom: none; border-right: 1px solid var(--border); }
+    .products-list .product-thumb {
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+      border-bottom: none;
+      border-right: 1px solid var(--border);
+    }
     .products-list .product-badge { display: none; }
     .products-list .product-emoji { font-size: 30px; }
-    .products-list .product-body { flex-direction: row; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 16px; }
+    .products-list .product-body {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 16px;
+    }
     .products-list .product-desc { margin: 0; }
     .products-list .product-footer { border-top: none; padding-top: 0; flex-shrink: 0; }
     @media (max-width: 640px) {
       .products-list .product-body { flex-direction: column; align-items: flex-start; gap: 8px; }
     }
 
-    /* Info Grid (Mekan & Operasyon / Ekibimiz) */
+    /* Info Grids */
     .info-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -516,7 +532,7 @@
       padding: 24px;
       box-shadow: var(--shadow);
     }
-    .info-card h3 { font-family: var(--serif); font-size: 20px; margin: 10px 0 6px; }
+    .info-card h3 { font-family: var(--serif); font-size: 20px; margin: 12px 0 6px; color: var(--green); }
     .info-card p { font-size: 14px; color: var(--text-muted); margin: 0; }
     .info-icon {
       width: 44px;
@@ -531,19 +547,27 @@
       font-size: 20px;
     }
 
-    /* Order Form Card */
+    /* Form Card */
     .form-card {
       max-width: 720px;
       margin: 0 auto;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 28px;
+      padding: 26px;
       box-shadow: var(--shadow);
     }
     .form-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 640px) { .form-grid.two { grid-template-columns: 1fr 1fr; } }
-    .field label { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 5px; color: var(--text-muted); }
+    .field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 5px;
+      color: var(--text-muted);
+    }
     .input {
       width: 100%;
       padding: 10px 12px;
@@ -557,7 +581,7 @@
     /* Footer */
     .site-footer {
       background: var(--green-dark);
-      color: #faf6ee;
+      color: #FAF6EE;
       border-top: 2px solid var(--gold);
       padding: 36px 0;
     }
@@ -569,11 +593,13 @@
       gap: 20px;
     }
 
-    /* Modals & Drawers */
+    /* =======================================================
+       HIDDEN ADMIN MODAL (/#admin) — FIXED TAB BAR ALIGNMENT
+       ======================================================= */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(8, 22, 16, 0.72);
+      background: rgba(8, 22, 16, 0.74);
       backdrop-filter: blur(4px);
       z-index: 100;
       display: flex;
@@ -592,18 +618,37 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
     }
     .modal-header {
       background: var(--green);
-      color: #faf6ee;
+      color: #FAF6EE;
       padding: 14px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       border-bottom: 1px solid var(--gold);
       flex-shrink: 0;
-      overflow: visible;
+    }
+    .admin-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      padding: 12px 20px;
+      background: #FAF6EE;
+      border-bottom: 1px solid #E5D9C3;
+      flex-shrink: 0;
+      -webkit-overflow-scrolling: touch;
+    }
+    .admin-tabs .filter-tab,
+    .admin-tabs .btn {
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1.25;
+      padding: 9px 16px;
+      border-radius: 999px;
     }
     .modal-body {
       padding: 20px;
@@ -612,38 +657,6 @@
       min-height: 0;
     }
 
-    /* Admin Tabs & Upload Box */
-    .admin-tabs {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding: 14px 20px;
-      background: #FAF6EE;
-      border-bottom: 1px solid #E5D9C3;
-      position: relative;
-      z-index: 2;
-      flex-shrink: 0;
-    }
-    .admin-tabs .filter-tab,
-    .admin-tabs .btn {
-      white-space: nowrap;
-      flex-shrink: 0;
-      line-height: 1.2;
-      padding: 10px 16px;
-    }
-    .modal-body { padding: 20px; overflow-y: auto; flex: 1; }
-
-    /* Admin Tabs & Upload Box */
-    .admin-tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 12px 20px;
-      background: var(--cream-dark);
-      border-bottom: 1px solid var(--border);
-    }
     .upload-box {
       display: grid;
       grid-template-columns: 1fr;
@@ -669,11 +682,15 @@
     }
     .thumb-preview img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* Admin Table */
-    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
     table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
     th, td { padding: 12px; border-bottom: 1px solid rgba(200, 169, 107, 0.25); }
-    th { background: var(--cream-dark); color: var(--text); font-weight: 700; }
+    th { background: var(--cream-dark); color: var(--green); font-weight: 700; }
 
     /* Toast */
     .toast {
@@ -689,7 +706,7 @@
       font-size: 13px;
       font-weight: 600;
       z-index: 200;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease;
@@ -699,14 +716,14 @@
 </head>
 <body>
 
-  <!-- Announcement Bar -->
-  <div class="announcement-bar" id="announcement-bar">
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
     <span class="announcement-ornament">✦</span>
     <span>« <span id="announcement-text">Her dilimde bir mevsim, her fırında bir nota.</span> »</span>
     <span class="announcement-ornament">✦</span>
   </div>
 
-  <!-- Sticky Header -->
+  <!-- Sticky Header (Symmetrical 3-Column Grid) -->
   <header class="site-header">
     <div class="header-inner">
       <a href="#hero" class="brand-link">
@@ -738,7 +755,7 @@
     </div>
   </header>
 
-  <!-- Hero Slider / Carousel -->
+  <!-- Hero Slider (Full Brightness Image, Bottom-Aligned Text, Touch-Swipeable) -->
   <section id="hero" class="hero-section" aria-label="Öne Çıkan Vitrin">
     <div id="slides-container"></div>
     <button class="slider-arrow prev" onclick="prevSlide()" aria-label="Önceki Slayt">
@@ -754,13 +771,13 @@
     <div class="slider-dots" id="slider-dots"></div>
   </section>
 
-  <!-- Product Catalog -->
+  <!-- Product Collection -->
   <section id="koleksiyon" class="section">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title">İmza Yaş Pastalarımız &amp; Koleksiyonumuz</h2>
-        <p class="section-desc">Mevsimsel reçeteler, sanatsal 3D heykel pastalar, kişiselleştirilmiş kutlama tasarımları ve taş değirmen ekşi mayalı ekmeklerimiz.</p>
-        <div class="gold-rule"><span class="gold-text">♪</span></div>
+        <h2 class="section-title">İmza Yaş Pastalarımız</h2>
+        <p class="section-desc">Mevsimsel reçeteler, 3D heykel pastalar, kişiselleştirilmiş kutlama tasarımları ve taş değirmen ekşi mayalı artizan ekmeklerimiz.</p>
+        <div class="gold-rule"><span>♪</span></div>
       </div>
 
       <div class="toolbar">
@@ -787,7 +804,7 @@
       <div class="section-header">
         <h2 class="section-title">Mekan &amp; Operasyon</h2>
         <p class="section-desc">Klasik cephe mimarimiz, şeffaf üretim atölyemiz ve iklim kontrollü saklama altyapımız.</p>
-        <div class="gold-rule"><span class="gold-text">✦</span></div>
+        <div class="gold-rule"><span>✦</span></div>
       </div>
       <div class="info-grid">
         <div class="info-card">
@@ -820,7 +837,7 @@
       <div class="section-header">
         <h2 class="section-title">Satın Alma &amp; Ekibimiz</h2>
         <p class="section-desc">Tedarik zinciri, kalite kontrol ve marka standartlarımızı her gün yaşatan kadromuz.</p>
-        <div class="gold-rule"><span class="gold-text">♫</span></div>
+        <div class="gold-rule"><span>♫</span></div>
       </div>
       <div class="info-grid">
         <div class="info-card">
@@ -842,11 +859,11 @@
     </div>
   </section>
 
-  <!-- Custom Order Form -->
+  <!-- Özel Sipariş Formu -->
   <section id="ozel-siparis" class="section section-alt">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title">Özel Sipariş &amp; Talep Formu</h2>
+        <h2 class="section-title">Özel Sipariş Formu</h2>
         <p class="section-desc">3D heykel pastalar, kişiselleştirilmiş kutlama tasarımları ve kurumsal etkinlikler için talebinizi iletin.</p>
       </div>
       <form class="form-card" onsubmit="submitOrder(event)">
@@ -864,10 +881,10 @@
           <div class="field">
             <label for="ord-product">İlgilenilen Ürün / Kategori</label>
             <select id="ord-product" class="input">
-              <option>3D Heykel Pasta (Ön Sipariş)</option>
-              <option>Kişiselleştirilmiş Kutlama Pastası</option>
-              <option>İmza Yaş Pasta (Tam Boy)</option>
-              <option>Artizan Ekmek (Toplu Sipariş)</option>
+              <option>3D Heykel Pastalar (Ön Sipariş)</option>
+              <option>Kişiselleştirilmiş Pastalar</option>
+              <option>İmza Yaş Pastalarımız</option>
+              <option>Artizan Ekmekler</option>
               <option>Kurumsal Davet / Gala</option>
             </select>
           </div>
@@ -890,7 +907,7 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="brand-link" style="color: #faf6ee;">
+      <div class="brand-link" style="color: #FAF6EE;">
         <div class="brand-badge">
           <img id="footer-logo-img" class="hidden" alt="Vivaldi Logo" />
           <svg id="footer-logo-svg" class="logo-svg-footer" width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -901,32 +918,30 @@
         </div>
         <div>
           <div class="brand-title" style="color: var(--gold-light);">VIVALDI</div>
-          <div id="footer-slogan" style="font-family: var(--serif); font-style: italic; font-size: 13px; opacity: 0.85;">
+          <div id="footer-slogan" style="font-family: var(--serif); font-style: italic; font-size: 13px; opacity: 0.88;">
             “Her dilimde bir mevsim, her fırında bir nota.”
           </div>
         </div>
       </div>
-      <div style="display: flex; align-items: center; gap: 10px; font-size: 13px; opacity: 0.85;">
-        <span>EST. 2024 &bull; Ankara</span>
-      </div>
+      <div style="font-size: 13px; opacity: 0.85;">EST. 2024 &bull; Ankara</div>
     </div>
   </footer>
 
-  <!-- Admin Panel Modal -->
+  <!-- Hidden Admin Modal (Opens ONLY via /#admin) -->
   <div id="admin-overlay" class="overlay hidden" onclick="closeAdmin(event)">
     <div class="modal" onclick="event.stopPropagation()">
       <div class="modal-header">
         <div style="display:flex; align-items:center; gap:10px;">
-          <div class="brand-badge" style="width:36px;height:36px;">
+          <div class="brand-badge" style="width:36px; height:36px;">
             <img id="admin-logo-img" class="hidden" alt="Admin Logo" />
-            <span id="admin-logo-fallback" class="serif" style="color:var(--gold-light);font-weight:700;">V</span>
+            <span id="admin-logo-fallback" class="serif" style="color:var(--gold-light); font-weight:700;">V</span>
           </div>
           <div>
-            <div class="serif" style="font-size: 19px; font-weight:700; color: var(--gold-light);">Vivaldi Yönetim Paneli</div>
-            <div style="font-size: 11px; opacity: 0.75;">Ürünler &bull; Slider &bull; Logo &bull; Siparişler</div>
+            <div class="serif" style="font-size: 18px; font-weight:700; color: var(--gold-light);">Vivaldi Yönetim Paneli</div>
+            <div style="font-size: 11px; opacity: 0.78;">Ürünler &bull; Slider &bull; Logo &bull; Siparişler</div>
           </div>
         </div>
-        <button class="btn btn-outline btn-icon" style="color:#faf6ee;border-color:var(--gold);" onclick="closeAdmin()">&times;</button>
+        <button class="btn btn-outline btn-icon" style="color:#FAF6EE; border-color:var(--gold);" onclick="closeAdmin()">&times;</button>
       </div>
 
       <!-- Login View -->
@@ -941,7 +956,7 @@
       </div>
 
       <!-- Dashboard View -->
-      <div id="admin-dashboard" class="hidden" style="display:flex; flex-direction:column; flex:1; overflow:hidden;">
+      <div id="admin-dashboard" class="hidden" style="display:flex; flex-direction:column; flex:1; min-height:0; overflow:hidden;">
         <div class="admin-tabs">
           <button class="filter-tab active" data-atab="products" onclick="switchAdminTab('products')">Ürün Yönetimi (<span id="count-products">0</span>)</button>
           <button class="filter-tab" data-atab="slider" onclick="switchAdminTab('slider')">Slider / Vitrin Yönetimi (<span id="count-slides">0</span>)</button>
@@ -968,11 +983,7 @@
                   </select>
                 </div>
                 <div class="field"><label>Fiyat Etiketi</label><input id="prod-price-label" class="input" required placeholder="Örn: 240 TL / Dilim" /></div>
-                <div class="field"><label>Sepet Fiyatı (TL - Sayı)</label><input id="prod-price" class="input" type="number" min="0" placeholder="0 = Ön Sipariş" /></div>
-              </div>
-              <div class="field" style="margin-top:12px;">
-                <label>Açıklama</label>
-                <input id="prod-desc" class="input" required placeholder="Kısa içerik açıklaması" />
+                <div class="field"><label>Açıklama</label><input id="prod-desc" class="input" required placeholder="Kısa içerik açıklaması" /></div>
               </div>
               <div class="upload-box" style="margin-top:12px;">
                 <div class="field">
@@ -984,7 +995,7 @@
                   <input id="prod-img-url" class="input" type="url" placeholder="https://..." oninput="onUrlChange('prod-img-url', 'prod-img-preview')" />
                 </div>
                 <div style="display:flex; align-items:center; gap:10px;">
-                  <div class="thumb-preview"><img id="prod-img-preview" class="hidden" alt="Önizleme" /><span id="prod-img-empty" style="font-size:10px;opacity:0.6;">Önizleme</span></div>
+                  <div class="thumb-preview"><img id="prod-img-preview" class="hidden" alt="Önizleme" /><span id="prod-img-empty" style="font-size:10px; opacity:0.6;">Önizleme</span></div>
                   <button type="button" class="btn btn-danger" onclick="clearUpload('prod-img-file','prod-img-url','prod-img-preview','prod-img-empty')">Temizle</button>
                 </div>
               </div>
@@ -1007,8 +1018,12 @@
               <h3 id="slide-form-title" class="serif" style="margin:0 0 12px;">Yeni Slayt Ekle</h3>
               <input type="hidden" id="slide-id" />
               <div class="form-grid two">
+                <div class="field"><label>Üst Rozet (Badge)</label><input id="slide-badge" class="input" placeholder="Örn: EST. 2024 • ANKARA" /></div>
                 <div class="field"><label>Başlık</label><input id="slide-title" class="input" required placeholder="Örn: VIVALDI" /></div>
-                <div class="field"><label>Alt Başlık</label><input id="slide-subtitle" class="input" required placeholder="Kısa vitrin mesajı" /></div>
+              </div>
+              <div class="field" style="margin-top:12px;">
+                <label>Alt Başlık</label>
+                <input id="slide-subtitle" class="input" required placeholder="Kısa vitrin mesajı" />
               </div>
               <div class="upload-box" style="margin-top:12px;">
                 <div class="field">
@@ -1020,7 +1035,7 @@
                   <input id="slide-img-url" class="input" type="url" placeholder="https://..." oninput="onUrlChange('slide-img-url', 'slide-img-preview')" />
                 </div>
                 <div style="display:flex; align-items:center; gap:10px;">
-                  <div class="thumb-preview" style="width:96px;"><img id="slide-img-preview" class="hidden" alt="Slayt Önizleme" /><span id="slide-img-empty" style="font-size:10px;opacity:0.6;">Önizleme</span></div>
+                  <div class="thumb-preview" style="width:96px;"><img id="slide-img-preview" class="hidden" alt="Slayt Önizleme" /><span id="slide-img-empty" style="font-size:10px; opacity:0.6;">Önizleme</span></div>
                   <button type="button" class="btn btn-danger" onclick="clearUpload('slide-img-file','slide-img-url','slide-img-preview','slide-img-empty')">Temizle</button>
                 </div>
               </div>
@@ -1046,12 +1061,12 @@
                   <input id="logo-img-url" class="input" type="url" placeholder="https://..." oninput="onUrlChange('logo-img-url', 'logo-img-preview')" />
                 </div>
                 <div style="display:flex; align-items:center; gap:10px;">
-                  <div class="thumb-preview" style="border-radius:50%; background:var(--green);"><img id="logo-img-preview" class="hidden" alt="Logo Önizleme" /><span id="logo-img-empty" style="font-size:10px;color:var(--gold-light);">Logo</span></div>
+                  <div class="thumb-preview" style="border-radius:50%; background:var(--green);"><img id="logo-img-preview" class="hidden" alt="Logo Önizleme" /><span id="logo-img-empty" style="font-size:10px; color:var(--gold-light);">Logo</span></div>
                   <button type="button" class="btn btn-outline" onclick="resetLogo()">Varsayılan SVG</button>
                 </div>
               </div>
               <div class="field" style="margin-top:14px;">
-                <label>Duyuru Bandı Metni &amp; Marka Sloganı</label>
+                <label>Üst Slogan</label>
                 <input id="brand-slogan-input" class="input" required />
               </div>
               <div style="margin-top:16px;">
@@ -1069,7 +1084,7 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
+  <!-- Toast -->
   <div id="toast" class="toast"></div>
 
   <script>
@@ -1081,31 +1096,31 @@
     };
 
     const DEFAULT_SLIDES = [
-      { id: "s1", title: "VIVALDI", subtitle: "Her dilimde bir mevsim, her fırında bir nota.", image: "" },
-      { id: "s2", title: "3D Heykel Pastalar", subtitle: "Tamamen yenilebilir el işçiliğiyle hazırlanan sanatsal tasarımlar.", image: "" },
-      { id: "s3", title: "Artizan Ekmekler", subtitle: "Taş değirmen unları ve 36 saat doğal ekşi maya fermantasyonu.", image: "" }
+      { id: "s1", badge: "EST. 2024 • ANKARA", title: "VIVALDI", subtitle: "Her dilimde bir mevsim, her fırında bir nota.", image: "" },
+      { id: "s2", badge: "BESPOKE ATELIER", title: "3D Heykel Pastalar", subtitle: "Tamamen yenilebilir el işçiliğiyle hazırlanan sanatsal tasarımlar.", image: "" },
+      { id: "s3", badge: "TAŞ DEĞİRMEN • EKŞİ MAYA", title: "Artizan Ekmekler", subtitle: "36 saat doğal fermantasyonla günlük fırınlanan seçkin ekmekler.", image: "" }
     ];
 
     const DEFAULT_PRODUCTS = [
-      { id: "p1", category: "imza", emoji: "🍓", image: "", name: "Primavera Framboaz", desc: "Vanilyalı Joconde, Ahududu Confit, Mascarpone", priceLabel: "240 TL / Dilim • 1.650 TL", price: 240 },
-      { id: "p2", category: "imza", emoji: "🍯", image: "", name: "Medovik Allegro", desc: "Doğal Bal Katmanları, Ekşi Krema, Ceviz", priceLabel: "230 TL / Dilim • 1.550 TL", price: 230 },
-      { id: "p3", category: "imza", emoji: "🍫", image: "", name: "Nocturne Noir", desc: "%70 Bitter Ganaj, Espresso, Fındık Pralin", priceLabel: "250 TL / Dilim • 1.700 TL", price: 250 },
-      { id: "p4", category: "imza", emoji: "🌿", image: "", name: "Bergamot & Pistachio", desc: "Antep Fıstığı Kreması, Bergamot Curd, Kadayıf", priceLabel: "245 TL / Dilim • 1.680 TL", price: 245 },
+      { id: "p1", category: "imza", emoji: "🍓", image: "", name: "Primavera Framboaz", desc: "Vanilyalı Joconde, Ahududu Confit, Mascarpone", priceLabel: "240 TL / Dilim • 1.650 TL" },
+      { id: "p2", category: "imza", emoji: "🍯", image: "", name: "Medovik Allegro", desc: "Doğal Bal Katmanları, Ekşi Krema, Ceviz", priceLabel: "230 TL / Dilim • 1.550 TL" },
+      { id: "p3", category: "imza", emoji: "🍫", image: "", name: "Nocturne Noir", desc: "%70 Bitter Ganaj, Espresso, Fındık Pralin", priceLabel: "250 TL / Dilim • 1.700 TL" },
+      { id: "p4", category: "imza", emoji: "🌿", image: "", name: "Bergamot & Pistachio", desc: "Antep Fıstığı Kreması, Bergamot Curd, Kadayıf", priceLabel: "245 TL / Dilim • 1.680 TL" },
 
-      { id: "p5", category: "heykel", emoji: "🎹", image: "", name: "Gran Piano Vivaldi", desc: "Barok Kuyruklu Piyano 3D Heykel Pasta • Vanilya & Karamel", priceLabel: "Ön Sipariş", price: 0 },
-      { id: "p6", category: "heykel", emoji: "🎶", image: "", name: "L'Arpa di Vivaldi", desc: "Altın Barok Arp 3D Heykel Pasta • Fıstık, Beyaz Çikolata & Limon", priceLabel: "Ön Sipariş", price: 0 },
-      { id: "p7", category: "heykel", emoji: "🎭", image: "", name: "Maschera di Venezia", desc: "Venedik Maskesi 3D Heykel Pasta • Bitter Çikolata & İncir", priceLabel: "Ön Sipariş", price: 0 },
-      { id: "p8", category: "heykel", emoji: "🕰️", image: "", name: "Le Quattro Stagioni", desc: "Antika Kitap & Saat 3D Heykel Pasta • Vanilya, Ceviz & Kahve", priceLabel: "Ön Sipariş", price: 0 },
+      { id: "p5", category: "heykel", emoji: "🎹", image: "", name: "Gran Piano Vivaldi", desc: "Barok Kuyruklu Piyano 3D Heykel Pasta • Vanilya & Karamel", priceLabel: "Ön Sipariş" },
+      { id: "p6", category: "heykel", emoji: "🎶", image: "", name: "L'Arpa di Vivaldi", desc: "Altın Barok Arp 3D Heykel Pasta • Fıstık, Beyaz Çikolata & Limon", priceLabel: "Ön Sipariş" },
+      { id: "p7", category: "heykel", emoji: "🎭", image: "", name: "Maschera di Venezia", desc: "Venedik Maskesi 3D Heykel Pasta • Bitter Çikolata & İncir", priceLabel: "Ön Sipariş" },
+      { id: "p8", category: "heykel", emoji: "🕰️", image: "", name: "Le Quattro Stagioni", desc: "Antika Kitap & Saat 3D Heykel Pasta • Vanilya, Ceviz & Kahve", priceLabel: "Ön Sipariş" },
 
-      { id: "p9", category: "kisisel", emoji: "🎨", image: "", name: "Artisanal & Sculptural", desc: "Sanatsal & Tematik • Özel Tasarım", priceLabel: "2.400 TL'den Başlayan", price: 2400 },
-      { id: "p10", category: "kisisel", emoji: "🎂", image: "", name: "Solo & Duo Mini", desc: "1-2 Kişilik Butik Kutlama Pastaları", priceLabel: "320 TL / Adet", price: 320 },
-      { id: "p11", category: "kisisel", emoji: "🌸", image: "", name: "Botanique & Monogram", desc: "Doğal Yenilebilir Çiçek & Kaligrafi", priceLabel: "1.850 TL'den Başlayan", price: 1850 },
-      { id: "p12", category: "kisisel", emoji: "✨", image: "", name: "Opera & Gala", desc: "Çok Katlı Davet & Altın Varak", priceLabel: "Ön Sipariş", price: 0 },
+      { id: "p9", category: "kisisel", emoji: "🎨", image: "", name: "Artisanal & Sculptural", desc: "Sanatsal & Tematik • Özel Tasarım", priceLabel: "2.400 TL'den Başlayan" },
+      { id: "p10", category: "kisisel", emoji: "🎂", image: "", name: "Solo & Duo Mini", desc: "1-2 Kişilik Butik Kutlama Pastaları", priceLabel: "320 TL / Adet" },
+      { id: "p11", category: "kisisel", emoji: "🌸", image: "", name: "Botanique & Monogram", desc: "Doğal Yenilebilir Çiçek & Kaligrafi", priceLabel: "1.850 TL'den Başlayan" },
+      { id: "p12", category: "kisisel", emoji: "✨", image: "", name: "Opera & Gala", desc: "Çok Katlı Davet & Altın Varak", priceLabel: "Ön Sipariş" },
 
-      { id: "p13", category: "ekmek", emoji: "🌻", image: "", name: "Çavdar & Ay Çekirdeği", desc: "Yoğun Çavdar Oranı, Kavrulmuş Çekirdek, Tok Gövde", priceLabel: "135 TL", price: 135 },
-      { id: "p14", category: "ekmek", emoji: "🌰", image: "", name: "Cevizli & Kuru İncirli", desc: "Kavrulmuş Tam Ceviz, Ege İnciri, Tarçın Dokunuşu", priceLabel: "160 TL", price: 160 },
-      { id: "p15", category: "ekmek", emoji: "🌿", image: "", name: "Karamelize Soğan & Biberiye", desc: "Ekşi Mayalı Hamur, Fırınlanmış Arpacık Soğan, Biberiye", priceLabel: "145 TL", price: 145 },
-      { id: "p16", category: "ekmek", emoji: "🥖", image: "", name: "Country Sourdough", desc: "%80 Taş Değirmen Buğdayı, %20 Tam Buğday, 36 Saat Fermantasyon", priceLabel: "120 TL", price: 120 }
+      { id: "p13", category: "ekmek", emoji: "🌻", image: "", name: "Çavdar & Ay Çekirdeği", desc: "Yoğun Çavdar Oranı, Kavrulmuş Çekirdek, Tok Gövde", priceLabel: "135 TL" },
+      { id: "p14", category: "ekmek", emoji: "🌰", image: "", name: "Cevizli & Kuru İncirli", desc: "Kavrulmuş Tam Ceviz, Ege İnciri, Tarçın Dokunuşu", priceLabel: "160 TL" },
+      { id: "p15", category: "ekmek", emoji: "🌿", image: "", name: "Karamelize Soğan & Biberiye", desc: "Ekşi Mayalı Hamur, Fırınlanmış Arpacık Soğan, Biberiye", priceLabel: "145 TL" },
+      { id: "p16", category: "ekmek", emoji: "🥖", image: "", name: "Country Sourdough", desc: "%80 Taş Değirmen Buğdayı, %20 Tam Buğday, 36 Saat Fermantasyon", priceLabel: "120 TL" }
     ];
 
     function readLS(key, fallback) {
@@ -1115,11 +1130,11 @@
       } catch (e) { return fallback; }
     }
 
-    let products = readLS("vivaldi_products_v2", DEFAULT_PRODUCTS);
-    let slides = readLS("vivaldi_slides_v2", DEFAULT_SLIDES);
-    let orders = readLS("vivaldi_orders_v2", []);
-    let brandLogo = localStorage.getItem("vivaldi_logo_v2") || "";
-    let slogan = localStorage.getItem("vivaldi_slogan_v2") || "Her dilimde bir mevsim, her fırında bir nota.";
+    let products = readLS("vivaldi_products_v3", DEFAULT_PRODUCTS);
+    let slides = readLS("vivaldi_slides_v3", DEFAULT_SLIDES);
+    let orders = readLS("vivaldi_orders_v3", []);
+    let brandLogo = localStorage.getItem("vivaldi_logo_v3") || "";
+    let slogan = localStorage.getItem("vivaldi_slogan_v3") || "Her dilimde bir mevsim, her fırında bir nota.";
     let activeCategory = "all";
     let viewMode = "card";
     let slideIndex = 0;
@@ -1127,11 +1142,11 @@
 
     function persist() {
       try {
-        localStorage.setItem("vivaldi_products_v2", JSON.stringify(products));
-        localStorage.setItem("vivaldi_slides_v2", JSON.stringify(slides));
-        localStorage.setItem("vivaldi_orders_v2", JSON.stringify(orders));
-        localStorage.setItem("vivaldi_logo_v2", brandLogo);
-        localStorage.setItem("vivaldi_slogan_v2", slogan);
+        localStorage.setItem("vivaldi_products_v3", JSON.stringify(products));
+        localStorage.setItem("vivaldi_slides_v3", JSON.stringify(slides));
+        localStorage.setItem("vivaldi_orders_v3", JSON.stringify(orders));
+        localStorage.setItem("vivaldi_logo_v3", brandLogo);
+        localStorage.setItem("vivaldi_slogan_v3", slogan);
       } catch (e) {
         toast("Depolama sınırı aşıldı. Daha küçük bir görsel seçin.");
       }
@@ -1145,10 +1160,10 @@
     }
 
     function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+      return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
 
-    /* Brand UI */
+    /* Brand */
     function renderBrand() {
       document.getElementById("announcement-text").textContent = slogan;
       document.getElementById("footer-slogan").textContent = `“${slogan}”`;
@@ -1177,7 +1192,7 @@
       const wrap = document.getElementById("slides-container");
       const dots = document.getElementById("slider-dots");
       if (!slides.length) {
-        wrap.innerHTML = `<div class="slide active"><div class="hero-card"><h1 class="hero-title gold-gradient">VIVALDI</h1></div></div>`;
+        wrap.innerHTML = `<div class="slide active"><div class="slide-bg-fallback"></div><div class="hero-content"><h1 class="hero-title">VIVALDI</h1></div></div>`;
         dots.innerHTML = "";
         return;
       }
@@ -1185,15 +1200,18 @@
 
       wrap.innerHTML = slides.map((s, i) => `
         <div class="slide ${i === slideIndex ? "active" : ""}">
-          ${s.image ? `<img class="slide-bg" src="${escapeHtml(s.image)}" alt="${escapeHtml(s.title)}" />` : ""}
-          <div class="slide-overlay"></div>
-          <div class="hero-card">
-            <div class="hero-eyebrow">EST. 2024 &bull; ANKARA</div>
-            <h1 class="hero-title gold-gradient">${escapeHtml(s.title)}</h1>
+          ${s.image
+            ? `<img class="slide-bg" src="${escapeHtml(s.image)}" alt="${escapeHtml(s.title)}" />`
+            : `<div class="slide-bg-fallback"></div>`
+          }
+          <div class="slide-scrim"></div>
+          <div class="hero-content">
+            ${s.badge ? `<div class="hero-badge">${escapeHtml(s.badge)}</div>` : ""}
+            <h1 class="hero-title">${escapeHtml(s.title)}</h1>
             <p class="hero-subtitle">${escapeHtml(s.subtitle)}</p>
-            <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+            <div class="hero-actions">
               <a href="#koleksiyon" class="btn btn-gold">Koleksiyonu Keşfet</a>
-              <a href="#ozel-siparis" class="btn btn-outline" style="color:#faf6ee; border-color:var(--gold);">Özel Sipariş</a>
+              <a href="#ozel-siparis" class="btn btn-ghost-light">Özel Sipariş</a>
             </div>
           </div>
         </div>
@@ -1228,23 +1246,17 @@
           slideIndex = (slideIndex + 1) % slides.length;
           renderSlider();
         }
-      }, 6000);
+      }, 6500);
     }
 
-    /* Touch Swipe & Desktop Drag Support for Hero Slider */
+    /* Touch Swipe & Desktop Drag Support */
     (function initSliderSwipe() {
       const heroEl = document.getElementById("hero");
       if (!heroEl) return;
+      let startX = 0, startY = 0, endX = 0, endY = 0, isDragging = false;
+      const THRESHOLD = 40;
 
-      let startX = 0;
-      let startY = 0;
-      let endX = 0;
-      let endY = 0;
-      let isDragging = false;
-      const SWIPE_THRESHOLD = 40;
-
-      // Touch events (iOS / Android / Tablet)
-      heroEl.addEventListener("touchstart", (e) => {
+      heroEl.addEventListener("touchstart", e => {
         if (!e.touches || !e.touches.length) return;
         startX = e.touches[0].clientX;
         startY = e.touches[0].clientY;
@@ -1252,40 +1264,37 @@
         endY = startY;
       }, { passive: true });
 
-      heroEl.addEventListener("touchmove", (e) => {
+      heroEl.addEventListener("touchmove", e => {
         if (!e.touches || !e.touches.length) return;
         endX = e.touches[0].clientX;
         endY = e.touches[0].clientY;
       }, { passive: true });
 
       heroEl.addEventListener("touchend", () => {
-        const diffX = startX - endX;
-        const diffY = startY - endY;
-        if (Math.abs(diffX) > SWIPE_THRESHOLD && Math.abs(diffX) > Math.abs(diffY)) {
-          if (diffX > 0) nextSlide();
+        const dx = startX - endX;
+        const dy = startY - endY;
+        if (Math.abs(dx) > THRESHOLD && Math.abs(dx) > Math.abs(dy)) {
+          if (dx > 0) nextSlide();
           else prevSlide();
         }
       }, { passive: true });
 
-      // Mouse drag events (Desktop)
-      heroEl.addEventListener("mousedown", (e) => {
+      heroEl.addEventListener("mousedown", e => {
         if (e.target.closest("a, button")) return;
         isDragging = true;
         startX = e.clientX;
         endX = startX;
       });
-
-      window.addEventListener("mousemove", (e) => {
+      window.addEventListener("mousemove", e => {
         if (!isDragging) return;
         endX = e.clientX;
       });
-
       window.addEventListener("mouseup", () => {
         if (!isDragging) return;
         isDragging = false;
-        const diffX = startX - endX;
-        if (Math.abs(diffX) > SWIPE_THRESHOLD) {
-          if (diffX > 0) nextSlide();
+        const dx = startX - endX;
+        if (Math.abs(dx) > THRESHOLD) {
+          if (dx > 0) nextSlide();
           else prevSlide();
         }
       });
@@ -1294,25 +1303,22 @@
     /* Product Catalog */
     function setCategory(cat) {
       activeCategory = cat;
+      const keys = ["all", "imza", "heykel", "kisisel", "ekmek"];
       document.querySelectorAll("#filter-tabs .filter-tab").forEach((b, i) => {
-        const keys = ["all", "imza", "heykel", "kisisel", "ekmek"];
         b.classList.toggle("active", keys[i] === cat);
       });
       renderProducts();
     }
-
     function setViewMode(mode) {
       viewMode = mode;
       document.getElementById("view-card-btn").classList.toggle("active", mode === "card");
       document.getElementById("view-list-btn").classList.toggle("active", mode === "list");
       renderProducts();
     }
-
     function renderProducts() {
       const container = document.getElementById("products-container");
       container.className = viewMode === "card" ? "products-grid" : "products-list";
       const list = activeCategory === "all" ? products : products.filter(p => p.category === activeCategory);
-
       container.innerHTML = list.map(p => `
         <article class="product-card">
           <div class="product-thumb">
@@ -1345,8 +1351,7 @@
         phone: document.getElementById("ord-phone").value.trim(),
         product: document.getElementById("ord-product").value,
         date: document.getElementById("ord-date").value,
-        note: document.getElementById("ord-note").value.trim(),
-        status: "Bekliyor"
+        note: document.getElementById("ord-note").value.trim()
       });
       persist();
       renderAdminOrders();
@@ -1354,7 +1359,7 @@
       toast("Özel sipariş talebiniz iletildi.");
     }
 
-    /* Admin Modal, Auth & Hash Routing (/#admin) */
+    /* Hidden Admin Routing (/#admin) */
     function openAdmin() { document.getElementById("admin-overlay").classList.remove("hidden"); }
     function closeAdmin(e) {
       if (!e || e.target.id === "admin-overlay") {
@@ -1365,9 +1370,7 @@
       }
     }
     function checkAdminHash() {
-      if (window.location.hash === "#admin") {
-        openAdmin();
-      }
+      if (window.location.hash === "#admin") openAdmin();
     }
     window.addEventListener("hashchange", checkAdminHash);
 
@@ -1399,7 +1402,7 @@
       });
     }
 
-    /* Image Upload Helpers */
+    /* Upload Helpers */
     function onFileChange(event, previewId, urlId) {
       const file = event.target.files[0];
       if (!file) return;
@@ -1415,7 +1418,6 @@
       };
       reader.readAsDataURL(file);
     }
-
     function onUrlChange(urlId, previewId) {
       const url = document.getElementById(urlId).value.trim();
       const img = document.getElementById(previewId);
@@ -1432,7 +1434,6 @@
         if (emp) emp.classList.remove("hidden");
       }
     }
-
     function clearUpload(fileId, urlId, previewId, emptyId) {
       document.getElementById(fileId).value = "";
       document.getElementById(urlId).value = "";
@@ -1442,7 +1443,6 @@
       img.classList.add("hidden");
       document.getElementById(emptyId).classList.remove("hidden");
     }
-
     function readUpload(previewId, urlId) {
       const img = document.getElementById(previewId);
       if (img.dataset.base64) return img.dataset.base64;
@@ -1455,24 +1455,23 @@
       document.getElementById("admin-prod-tbody").innerHTML = products.map(p => `
         <tr>
           <td>
-            <div style="display:flex;align-items:center;gap:10px;">
+            <div style="display:flex; align-items:center; gap:10px;">
               ${p.image
-                ? `<img src="${escapeHtml(p.image)}" style="width:40px;height:40px;object-fit:cover;border-radius:6px;border:1px solid var(--gold);" />`
-                : `<span style="font-size:22px;width:40px;text-align:center;">${escapeHtml(p.emoji || "🍰")}</span>`
+                ? `<img src="${escapeHtml(p.image)}" style="width:40px; height:40px; object-fit:cover; border-radius:6px; border:1px solid var(--gold);" />`
+                : `<span style="font-size:22px; width:40px; text-align:center;">${escapeHtml(p.emoji || "🍰")}</span>`
               }
               <strong>${escapeHtml(p.name)}</strong>
             </div>
           </td>
           <td>${escapeHtml(CAT_LABELS[p.category] || p.category)}</td>
           <td>${escapeHtml(p.priceLabel)}</td>
-          <td style="text-align:right;white-space:nowrap;">
-            <button class="btn btn-outline" style="padding:5px 10px;font-size:12px;" onclick="editProduct('${p.id}')">Düzenle</button>
-            <button class="btn btn-danger" style="padding:5px 10px;font-size:12px;" onclick="deleteProduct('${p.id}')">Sil</button>
+          <td style="text-align:right; white-space:nowrap;">
+            <button class="btn btn-outline" style="padding:5px 10px; font-size:12px;" onclick="editProduct('${p.id}')">Düzenle</button>
+            <button class="btn btn-danger" style="padding:5px 10px; font-size:12px;" onclick="deleteProduct('${p.id}')">Sil</button>
           </td>
         </tr>
       `).join("");
     }
-
     function saveProduct(e) {
       e.preventDefault();
       const id = document.getElementById("prod-id").value;
@@ -1482,7 +1481,6 @@
         name: document.getElementById("prod-name").value.trim(),
         category: document.getElementById("prod-cat").value,
         priceLabel: document.getElementById("prod-price-label").value.trim(),
-        price: Number(document.getElementById("prod-price").value) || 0,
         desc: document.getElementById("prod-desc").value.trim(),
         emoji: old ? old.emoji : "🍰",
         image: readUpload("prod-img-preview", "prod-img-url")
@@ -1500,7 +1498,6 @@
       renderProducts();
       renderAdminProducts();
     }
-
     function editProduct(id) {
       const p = products.find(x => x.id === id);
       if (!p) return;
@@ -1508,7 +1505,6 @@
       document.getElementById("prod-name").value = p.name;
       document.getElementById("prod-cat").value = p.category;
       document.getElementById("prod-price-label").value = p.priceLabel;
-      document.getElementById("prod-price").value = p.price || "";
       document.getElementById("prod-desc").value = p.desc;
       clearUpload("prod-img-file", "prod-img-url", "prod-img-preview", "prod-img-empty");
       if (p.image) {
@@ -1522,18 +1518,15 @@
       document.getElementById("prod-form-title").textContent = "Ürünü Düzenle";
       document.getElementById("prod-cancel-btn").classList.remove("hidden");
     }
-
     function resetProdForm() {
       document.getElementById("prod-id").value = "";
       document.getElementById("prod-name").value = "";
       document.getElementById("prod-price-label").value = "";
-      document.getElementById("prod-price").value = "";
       document.getElementById("prod-desc").value = "";
       clearUpload("prod-img-file", "prod-img-url", "prod-img-preview", "prod-img-empty");
       document.getElementById("prod-form-title").textContent = "Yeni Ürün Ekle";
       document.getElementById("prod-cancel-btn").classList.add("hidden");
     }
-
     function deleteProduct(id) {
       products = products.filter(p => p.id !== id);
       persist();
@@ -1546,17 +1539,17 @@
     function renderAdminSlides() {
       document.getElementById("count-slides").textContent = slides.length;
       document.getElementById("admin-slides-list").innerHTML = slides.map((s, i) => `
-        <div class="info-card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px;">
-          <div style="display:flex;align-items:center;gap:12px;">
-            <div class="thumb-preview" style="width:92px;height:56px;background:var(--green);">
-              ${s.image ? `<img src="${escapeHtml(s.image)}" />` : `<span style="color:var(--gold-light);font-size:11px;">Slayt ${i + 1}</span>`}
+        <div class="info-card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:14px;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div class="thumb-preview" style="width:92px; height:56px; background:var(--green);">
+              ${s.image ? `<img src="${escapeHtml(s.image)}" />` : `<span style="color:var(--gold-light); font-size:11px;">Slayt ${i + 1}</span>`}
             </div>
             <div>
               <strong class="serif">${escapeHtml(s.title)}</strong>
-              <div style="font-size:12px;color:var(--text-muted);">${escapeHtml(s.subtitle)}</div>
+              <div style="font-size:12px; color:var(--text-muted);">${escapeHtml(s.subtitle)}</div>
             </div>
           </div>
-          <div style="display:flex;gap:6px;">
+          <div style="display:flex; gap:6px;">
             <button class="btn btn-outline" style="padding:5px 10px;" onclick="moveSlide(${i}, -1)">↑</button>
             <button class="btn btn-outline" style="padding:5px 10px;" onclick="moveSlide(${i}, 1)">↓</button>
             <button class="btn btn-outline" style="padding:5px 10px;" onclick="editSlide('${s.id}')">Düzenle</button>
@@ -1565,12 +1558,12 @@
         </div>
       `).join("");
     }
-
     function saveSlide(e) {
       e.preventDefault();
       const id = document.getElementById("slide-id").value;
       const data = {
         id: id || "s_" + Date.now(),
+        badge: document.getElementById("slide-badge").value.trim(),
         title: document.getElementById("slide-title").value.trim(),
         subtitle: document.getElementById("slide-subtitle").value.trim(),
         image: readUpload("slide-img-preview", "slide-img-url")
@@ -1588,11 +1581,11 @@
       renderSlider();
       renderAdminSlides();
     }
-
     function editSlide(id) {
       const s = slides.find(x => x.id === id);
       if (!s) return;
       document.getElementById("slide-id").value = s.id;
+      document.getElementById("slide-badge").value = s.badge || "";
       document.getElementById("slide-title").value = s.title;
       document.getElementById("slide-subtitle").value = s.subtitle;
       clearUpload("slide-img-file", "slide-img-url", "slide-img-preview", "slide-img-empty");
@@ -1607,16 +1600,15 @@
       document.getElementById("slide-form-title").textContent = "Slaytı Düzenle";
       document.getElementById("slide-cancel-btn").classList.remove("hidden");
     }
-
     function resetSlideForm() {
       document.getElementById("slide-id").value = "";
+      document.getElementById("slide-badge").value = "";
       document.getElementById("slide-title").value = "";
       document.getElementById("slide-subtitle").value = "";
       clearUpload("slide-img-file", "slide-img-url", "slide-img-preview", "slide-img-empty");
       document.getElementById("slide-form-title").textContent = "Yeni Slayt Ekle";
       document.getElementById("slide-cancel-btn").classList.add("hidden");
     }
-
     function moveSlide(idx, dir) {
       const target = idx + dir;
       if (target < 0 || target >= slides.length) return;
@@ -1627,7 +1619,6 @@
       renderSlider();
       renderAdminSlides();
     }
-
     function deleteSlide(id) {
       slides = slides.filter(s => s.id !== id);
       persist();
@@ -1646,7 +1637,6 @@
       renderBrand();
       toast("Logo ve marka ayarları güncellendi.");
     }
-
     function resetLogo() {
       brandLogo = "";
       clearUpload("logo-img-file", "logo-img-url", "logo-img-preview", "logo-img-empty");
@@ -1660,33 +1650,20 @@
       document.getElementById("count-orders").textContent = orders.length;
       const wrap = document.getElementById("admin-orders-list");
       if (!orders.length) {
-        wrap.innerHTML = `<p style="text-align:center;color:var(--text-muted);padding:30px;">Henüz sipariş talebi bulunmuyor.</p>`;
+        wrap.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:30px;">Henüz sipariş talebi bulunmuyor.</p>`;
         return;
       }
       wrap.innerHTML = orders.map(o => `
-        <div class="info-card" style="padding:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;">
+        <div class="info-card" style="padding:14px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; align-items:center;">
           <div>
-            <strong>${escapeHtml(o.name)}</strong> &bull; <span style="font-size:12px;color:var(--text-muted);">${escapeHtml(o.phone)} &bull; ${escapeHtml(o.date)}</span>
-            <div style="font-size:13px;margin-top:4px;">${escapeHtml(o.product)}</div>
-            ${o.note ? `<div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Not: ${escapeHtml(o.note)}</div>` : ""}
+            <strong>${escapeHtml(o.name)}</strong> &bull; <span style="font-size:12px; color:var(--text-muted);">${escapeHtml(o.phone)} &bull; ${escapeHtml(o.date)}</span>
+            <div style="font-size:13px; margin-top:4px;">${escapeHtml(o.product)}</div>
+            ${o.note ? `<div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Not: ${escapeHtml(o.note)}</div>` : ""}
           </div>
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span class="btn btn-outline" style="padding:4px 10px;font-size:11px;">${escapeHtml(o.status)}</span>
-            <button class="btn btn-primary" style="padding:5px 10px;font-size:12px;" onclick="approveOrder('${o.id}')">Onayla</button>
-            <button class="btn btn-danger" style="padding:5px 10px;font-size:12px;" onclick="deleteOrder('${o.id}')">Sil</button>
-          </div>
+          <button class="btn btn-danger" style="padding:5px 10px; font-size:12px;" onclick="deleteOrder('${o.id}')">Sil</button>
         </div>
       `).join("");
     }
-
-    function approveOrder(id) {
-      const o = orders.find(x => x.id === id);
-      if (o) o.status = "Onaylandı";
-      persist();
-      renderAdminOrders();
-      toast("Sipariş onaylandı.");
-    }
-
     function deleteOrder(id) {
       orders = orders.filter(x => x.id !== id);
       persist();
