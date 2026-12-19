@@ -1,901 +1,1620 @@
 <!DOCTYPE html>
-<html lang="tr" class="scroll-smooth">
+<html lang="tr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vivaldi Patisserie & Boulangerie — Her dilimde bir mevsim, her fırında bir nota.</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            vivaldi: {
-              green: '#133224',
-              dark: '#0C2218',
-              cream: '#FAF6EE',
-              creamDark: '#F2EBD9',
-              gold: '#C8A96B',
-              goldLight: '#E2C992',
-              goldDark: '#A38348',
-            }
-          },
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
-            display: ['"Playfair Display"', 'Georgia', 'serif'],
-            sans: ['"Inter"', 'system-ui', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
+  <title>Vivaldi Patisserie &amp; Boulangerie</title>
   <style>
-    body {
-      background-color: #FAF6EE;
-      color: #133224;
-      background-image: radial-gradient(rgba(200, 169, 107, 0.08) 1px, transparent 0);
-      background-size: 24px 24px;
+    :root {
+      --green: #133224;
+      --green-dark: #0c2218;
+      --green-soft: #1b4431;
+      --cream: #faf6ee;
+      --cream-dark: #f0e8d7;
+      --surface: #ffffff;
+      --gold: #c8a96b;
+      --gold-light: #e5cb94;
+      --gold-dark: #9a7b3e;
+      --text: #133224;
+      --text-muted: #466153;
+      --border: rgba(200, 169, 107, 0.48);
+      --shadow: 0 10px 30px rgba(19, 50, 36, 0.08);
+      --radius: 10px;
+      --serif: Georgia, "Times New Roman", "Palatino Linotype", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
-    .gold-gradient-text {
-      background: linear-gradient(135deg, #E8D29B 0%, #C8A96B 45%, #A68546 100%);
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: var(--cream);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Strictly prevent iOS automatic zoom on inputs */
+    input, select, textarea {
+      font-size: 16px !important;
+      font-family: var(--sans);
+      color: var(--text);
+    }
+
+    /* Strict SVG safety rules so icons never render oversized */
+    svg {
+      display: inline-block;
+      flex-shrink: 0;
+      max-width: 48px;
+      max-height: 48px;
+      vertical-align: middle;
+    }
+    .logo-svg-header { width: 40px; height: 40px; max-width: 40px; max-height: 40px; }
+    .logo-svg-footer { width: 36px; height: 36px; max-width: 36px; max-height: 36px; }
+    .icon-sm { width: 18px; height: 18px; max-width: 18px; max-height: 18px; }
+    .icon-md { width: 22px; height: 22px; max-width: 22px; max-height: 22px; }
+
+    /* Utilities */
+    .container { width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 18px; }
+    .hidden { display: none !important; }
+    .serif { font-family: var(--serif); }
+    .gold-text { color: var(--gold); }
+    .gold-gradient {
+      background: linear-gradient(135deg, #d7bc83 0%, #f1deb4 50%, #b4924f 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
-    .gold-border-double {
-      border: 1px solid #C8A96B;
-      box-shadow: inset 0 0 0 4px #FAF6EE, inset 0 0 0 5px rgba(200, 169, 107, 0.55);
-    }
-    .gold-border-green {
-      border: 1px solid rgba(200, 169, 107, 0.65);
-      box-shadow: inset 0 0 0 6px #133224, inset 0 0 0 7px rgba(200, 169, 107, 0.35);
-    }
-    .gold-divider {
+
+    /* Announcement Bar */
+    .announcement-bar {
+      background: var(--green-dark);
+      color: var(--gold-light);
+      text-align: center;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(14px, 1.8vw, 17px);
+      letter-spacing: 0.08em;
+      padding: 12px 18px;
+      border-bottom: 1.5px solid rgba(200, 169, 107, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 1rem;
+      gap: 10px;
     }
-    .gold-divider::before,
-    .gold-divider::after {
-      content: "";
-      height: 1px;
-      flex: 1;
-      max-width: 140px;
-      background: linear-gradient(90deg, transparent, #C8A96B, transparent);
+    .announcement-ornament {
+      color: var(--gold);
+      font-style: normal;
+      font-size: 13px;
+      opacity: 0.9;
     }
-    .card-hover {
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(250, 246, 238, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(200, 169, 107, 0.42);
     }
-    .card-hover:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 20px 40px -15px rgba(19, 50, 36, 0.16);
+    .header-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      min-height: 76px;
+      padding: 14px 40px;
     }
+    @media (min-width: 1024px) {
+      .header-inner {
+        grid-template-columns: 1fr auto 1fr;
+      }
+    }
+    @media (max-width: 768px) {
+      .header-inner {
+        padding: 12px 18px;
+        min-height: 68px;
+      }
+    }
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+      flex-shrink: 0;
+      justify-self: start;
+    }
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--green);
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .brand-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand-title { font-family: var(--serif); font-weight: 700; font-size: 19px; letter-spacing: 0.14em; color: var(--green); line-height: 1.05; }
+    .brand-sub { font-size: 9px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--green); margin-top: 2px; }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      justify-self: center;
+      white-space: nowrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--gold-dark); }
+    @media (min-width: 1024px) { .nav-links { display: flex; } }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      justify-self: end;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, opacity 0.2s ease, background-color 0.2s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--green); color: #faf6ee; border-color: var(--gold); }
+    .btn-primary:hover { background: var(--green-dark); }
+    .btn-gold { background: var(--gold); color: var(--green-dark); border-color: var(--gold-light); }
+    .btn-gold:hover { background: var(--gold-light); }
+    .btn-outline { background: transparent; color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { background: var(--cream-dark); }
+    .btn-danger { background: transparent; color: #b91c1c; border-color: rgba(185, 28, 28, 0.45); }
+    .btn-danger:hover { background: rgba(185, 28, 28, 0.08); }
+    .btn-icon { width: 38px; height: 38px; padding: 0; border-radius: 50%; }
+
+    /* Hero Slider */
+    .hero-section {
+      position: relative;
+      background: var(--green-dark);
+      color: #faf6ee;
+      min-height: 460px;
+      overflow: hidden;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+    }
+    .hero-section:active {
+      cursor: grabbing;
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px 64px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+    .slide.active { opacity: 1; pointer-events: auto; z-index: 2; }
+    .slide-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.42;
+    }
+    .slide-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(19, 50, 36, 0.45), rgba(12, 34, 24, 0.88));
+    }
+    .hero-card {
+      position: relative;
+      z-index: 3;
+      max-width: 760px;
+      width: 100%;
+      text-align: center;
+      padding: 34px 28px;
+      border: 1.5px solid rgba(200, 169, 107, 0.72);
+      background: rgba(19, 50, 36, 0.68);
+      backdrop-filter: blur(4px);
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      border: 1px solid rgba(200, 169, 107, 0.55);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(28px, 5vw, 54px);
+      letter-spacing: 0.08em;
+      margin: 0;
+      line-height: 1.12;
+    }
+    .hero-subtitle {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(16px, 2.2vw, 21px);
+      color: rgba(250, 246, 238, 0.92);
+      margin: 14px auto 24px;
+      max-width: 580px;
+    }
+    .slider-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(200, 169, 107, 0.65);
+      background: rgba(12, 34, 24, 0.7);
+      color: var(--gold-light);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .slider-arrow:hover { background: var(--gold); color: var(--green-dark); }
+    .slider-arrow.prev { left: 14px; }
+    .slider-arrow.next { right: 14px; }
+    .slider-dots {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      gap: 8px;
+    }
+    .slider-dot {
+      height: 8px;
+      width: 8px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(200, 169, 107, 0.42);
+      cursor: pointer;
+      padding: 0;
+      transition: width 0.25s, background 0.25s;
+    }
+    .slider-dot.active { width: 26px; background: var(--gold); }
+
+    /* Sections */
+    .section { padding: 56px 0; }
+    .section-alt { background: var(--cream-dark); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-header { text-align: center; max-width: 680px; margin: 0 auto 30px; }
+    .section-title { font-family: var(--serif); font-size: clamp(26px, 3.6vw, 38px); margin: 0 0 8px; color: var(--text); }
+    .section-desc { margin: 0; color: var(--text-muted); font-size: 15px; }
+    .gold-rule { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 12px auto 0; max-width: 220px; }
+    .gold-rule::before, .gold-rule::after { content: ""; flex: 1; height: 1px; background: var(--gold); opacity: 0.65; }
+
+    /* Filter & View Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-tab {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-tab.active, .filter-tab:hover {
+      background: var(--green);
+      color: #faf6ee;
+      border-color: var(--gold);
+    }
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      background: var(--surface);
+    }
+    .view-btn {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .view-btn.active { background: var(--green); color: #faf6ee; }
+
+    /* Product Grid & List */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .products-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .product-card:hover { transform: translateY(-3px); border-color: var(--gold); }
+    .product-thumb {
+      height: 180px;
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-soft) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+    .product-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .product-emoji { font-size: 46px; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.28)); }
+    .product-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(12, 34, 24, 0.85);
+      color: var(--gold-light);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(200, 169, 107, 0.5);
+    }
+    .product-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+    .product-name { font-family: var(--serif); font-size: 20px; font-weight: 700; margin: 0 0 6px; color: var(--text); }
+    .product-desc { font-size: 13px; color: var(--text-muted); margin: 0 0 14px; flex: 1; }
+    .product-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid rgba(200, 169, 107, 0.25); }
+    .product-price { font-weight: 700; font-size: 13px; color: var(--gold-dark); }
+
+    /* List Mode Overrides */
+    .products-list .product-card { flex-direction: row; align-items: center; }
+    .products-list .product-thumb { width: 96px; height: 96px; flex-shrink: 0; border-bottom: none; border-right: 1px solid var(--border); }
+    .products-list .product-badge { display: none; }
+    .products-list .product-emoji { font-size: 30px; }
+    .products-list .product-body { flex-direction: row; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 16px; }
+    .products-list .product-desc { margin: 0; }
+    .products-list .product-footer { border-top: none; padding-top: 0; flex-shrink: 0; }
+    @media (max-width: 640px) {
+      .products-list .product-body { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+
+    /* Info Grid (Mekan & Operasyon / Ekibimiz) */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .info-card h3 { font-family: var(--serif); font-size: 20px; margin: 10px 0 6px; }
+    .info-card p { font-size: 14px; color: var(--text-muted); margin: 0; }
+    .info-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--green);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    /* Order Form Card */
+    .form-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 640px) { .form-grid.two { grid-template-columns: 1fr 1fr; } }
+    .field label { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 5px; color: var(--text-muted); }
+    .input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      color: var(--text);
+    }
+    .input:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
+
+    /* Footer */
+    .site-footer {
+      background: var(--green-dark);
+      color: #faf6ee;
+      border-top: 2px solid var(--gold);
+      padding: 36px 0;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    /* Modals & Drawers */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 22, 16, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal {
+      width: 100%;
+      max-width: 980px;
+      max-height: 92vh;
+      background: var(--cream);
+      color: var(--text);
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+    }
+    .modal-header {
+      background: var(--green);
+      color: #faf6ee;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--gold);
+    }
+    .modal-body { padding: 20px; overflow-y: auto; flex: 1; }
+
+    /* Admin Tabs & Upload Box */
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 20px;
+      background: var(--cream-dark);
+      border-bottom: 1px solid var(--border);
+    }
+    .upload-box {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 14px;
+      border: 1.5px dashed var(--gold);
+      border-radius: 10px;
+      background: var(--cream-dark);
+    }
+    @media (min-width: 720px) { .upload-box { grid-template-columns: 1fr 1fr auto; } }
+    .thumb-preview {
+      width: 68px;
+      height: 68px;
+      border-radius: 8px;
+      border: 1px solid var(--gold);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .thumb-preview img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Admin Table */
+    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+    th, td { padding: 12px; border-bottom: 1px solid rgba(200, 169, 107, 0.25); }
+    th { background: var(--cream-dark); color: var(--text); font-weight: 700; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--green-dark);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 200;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .toast.show { opacity: 1; }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-vivaldi-gold selection:text-vivaldi-green">
+<body>
 
-  <!-- ================= STICKY NAVIGATION BAR ================= -->
-  <header class="sticky top-0 z-40 bg-vivaldi-cream/95 backdrop-blur-md border-b border-vivaldi-gold/40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
-        <!-- Brand Logo -->
-        <a href="#hero" class="flex items-center gap-3 group">
-          <div class="w-11 h-11 rounded-full bg-vivaldi-green flex items-center justify-center border border-vivaldi-gold/70 shadow-sm group-hover:scale-105 transition">
-            <!-- Ornate V Violin/Wheat Emblem SVG -->
-            <svg viewBox="0 0 64 64" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M18 16L32 48L46 16" stroke="#C8A96B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M32 10C35.5 10 38 12.8 38 16C38 20.5 32 23 32 27" stroke="#E2C992" stroke-width="1.8" stroke-linecap="round"/>
-              <path d="M12 24C14 34 18 42 26 48" stroke="#C8A96B" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
-              <path d="M52 24C50 34 46 42 38 48" stroke="#C8A96B" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
-              <circle cx="32" cy="14" r="1.5" fill="#E2C992"/>
-            </svg>
-          </div>
-          <div class="flex flex-col leading-none">
-            <span class="font-display font-bold text-xl tracking-[0.18em] text-vivaldi-green">VIVALDI</span>
-            <span class="text-[9px] tracking-[0.22em] text-vivaldi-goldDark uppercase mt-1 font-medium">Patisserie & Boulangerie</span>
-          </div>
-        </a>
+  <!-- Announcement Bar -->
+  <div class="announcement-bar" id="announcement-bar">
+    <span class="announcement-ornament">✦</span>
+    <span>« <span id="announcement-text">Her dilimde bir mevsim, her fırında bir nota.</span> »</span>
+    <span class="announcement-ornament">✦</span>
+  </div>
 
-        <!-- Desktop Navigation Links -->
-        <nav class="hidden xl:flex items-center gap-6 text-[13px] font-medium tracking-wide text-vivaldi-green/90">
-          <a href="#imza-pastalar" class="hover:text-vivaldi-goldDark transition">İmza Pastalar</a>
-          <a href="#heykel-pastalar" class="hover:text-vivaldi-goldDark transition">3D Heykel Pastalar</a>
-          <a href="#kisisellestirilmis" class="hover:text-vivaldi-goldDark transition">Kişiselleştirilmiş</a>
-          <a href="#ekmekler" class="hover:text-vivaldi-goldDark transition">Artizan Ekmekler</a>
-          <a href="#mekan" class="hover:text-vivaldi-goldDark transition">Menü & Mekan</a>
-          <a href="#ekibimiz" class="hover:text-vivaldi-goldDark transition">Ekibimiz</a>
-          <a href="#siparis" class="hover:text-vivaldi-goldDark transition">İletişim / Sipariş</a>
-        </nav>
-
-        <!-- Cart Button & Mobile Menu Toggle -->
-        <div class="flex items-center gap-3">
-          <button onclick="toggleCart()" class="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-vivaldi-green text-vivaldi-cream border border-vivaldi-gold/60 hover:bg-vivaldi-dark transition text-sm font-medium shadow-sm">
-            <svg class="w-4 h-4 text-vivaldi-goldLight" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
-            </svg>
-            <span class="hidden sm:inline">Sepet / Sipariş</span>
-            <span id="cart-count" class="ml-0.5 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-vivaldi-gold text-vivaldi-green text-xs font-bold">0</span>
-          </button>
-
-          <button onclick="toggleMobileMenu()" class="xl:hidden p-2.5 rounded-lg border border-vivaldi-gold/50 text-vivaldi-green hover:bg-vivaldi-creamDark transition" aria-label="Menüyü Aç">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-            </svg>
-          </button>
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#hero" class="brand-link">
+        <div class="brand-badge">
+          <img id="header-logo-img" class="hidden" alt="Vivaldi Logo" />
+          <svg id="header-logo-svg" class="logo-svg-header" width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 16L32 48L46 16" stroke="#C8A96B" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M32 10C36 10 38.5 13 38.5 16.5C38.5 21 32 23.5 32 28" stroke="#E5CB94" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M12 24C14 34 18 42 26 48" stroke="#C8A96B" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M52 24C50 34 46 42 38 48" stroke="#C8A96B" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="32" cy="14" r="2" fill="#E5CB94"/>
+          </svg>
         </div>
-      </div>
-
-      <!-- Mobile Dropdown Menu -->
-      <div id="mobile-menu" class="hidden xl:hidden pb-4 pt-2 border-t border-vivaldi-gold/25">
-        <div class="grid grid-cols-2 gap-2 text-sm text-vivaldi-green font-medium">
-          <a href="#imza-pastalar" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg hover:bg-vivaldi-creamDark">İmza Pastalar</a>
-          <a href="#heykel-pastalar" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg hover:bg-vivaldi-creamDark">3D Heykel Pastalar</a>
-          <a href="#kisisellestirilmis" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg hover:bg-vivaldi-creamDark">Kişiselleştirilmiş</a>
-          <a href="#ekmekler" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg hover:bg-vivaldi-creamDark">Artizan Ekmekler</a>
-          <a href="#mekan" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg hover:bg-vivaldi-creamDark">Menü & Mekan</a>
-          <a href="#ekibimiz" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg hover:bg-vivaldi-creamDark">Ekibimiz</a>
-          <a href="#siparis" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-lg hover:bg-vivaldi-creamDark col-span-2">İletişim / Özel Sipariş</a>
+        <div>
+          <div class="brand-title">VIVALDI</div>
+          <div class="brand-sub">Patisserie &amp; Boulangerie</div>
         </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Ana Menü">
+        <a href="#koleksiyon">Koleksiyon</a>
+        <a href="#mekan">Mekan &amp; Operasyon</a>
+        <a href="#ekibimiz">Satın Alma &amp; Ekibimiz</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#ozel-siparis" class="btn btn-primary">Özel Sipariş</a>
       </div>
     </div>
   </header>
 
-  <!-- ================= HERO SECTION ================= -->
-  <section id="hero" class="relative bg-vivaldi-green text-vivaldi-cream py-14 sm:py-20 lg:py-24 px-4 sm:px-6 overflow-hidden">
-    <!-- Subtle radial glow -->
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(200,169,107,0.14)_0%,transparent_65%)] pointer-events-none"></div>
+  <!-- Hero Slider / Carousel -->
+  <section id="hero" class="hero-section" aria-label="Öne Çıkan Vitrin">
+    <div id="slides-container"></div>
+    <button class="slider-arrow prev" onclick="prevSlide()" aria-label="Önceki Slayt">
+      <svg class="icon-md" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+      </svg>
+    </button>
+    <button class="slider-arrow next" onclick="nextSlide()" aria-label="Sonraki Slayt">
+      <svg class="icon-md" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+      </svg>
+    </button>
+    <div class="slider-dots" id="slider-dots"></div>
+  </section>
 
-    <div class="relative max-w-6xl mx-auto gold-border-green rounded-sm px-6 py-14 sm:px-14 sm:py-20 text-center">
-      <!-- Filigree Corner Accents -->
-      <div class="absolute top-4 left-4 w-10 h-10 border-t-2 border-l-2 border-vivaldi-gold/80"></div>
-      <div class="absolute top-4 right-4 w-10 h-10 border-t-2 border-r-2 border-vivaldi-gold/80"></div>
-      <div class="absolute bottom-4 left-4 w-10 h-10 border-b-2 border-l-2 border-vivaldi-gold/80"></div>
-      <div class="absolute bottom-4 right-4 w-10 h-10 border-b-2 border-r-2 border-vivaldi-gold/80"></div>
-
-      <!-- Crest / Emblem -->
-      <div class="flex justify-center mb-6">
-        <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="60" cy="60" r="54" stroke="#C8A96B" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.7"/>
-          <path d="M36 36L60 88L84 36" stroke="url(#goldGrad)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M60 18C67 18 71 23 71 29C71 38 60 42 60 51" stroke="#E2C992" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M26 42C24 62 34 80 50 92" stroke="#C8A96B" stroke-width="1.8" stroke-linecap="round"/>
-          <path d="M94 42C96 62 86 80 70 92" stroke="#C8A96B" stroke-width="1.8" stroke-linecap="round"/>
-          <path d="M48 64H72" stroke="#E2C992" stroke-width="1.2" opacity="0.6"/>
-          <circle cx="60" cy="24" r="2.2" fill="#E2C992"/>
-          <defs>
-            <linearGradient id="goldGrad" x1="36" y1="36" x2="84" y2="88" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#F0DCA6"/>
-              <stop offset="0.5" stop-color="#C8A96B"/>
-              <stop offset="1" stop-color="#9B7A3B"/>
-            </linearGradient>
-          </defs>
-        </svg>
+  <!-- Product Catalog -->
+  <section id="koleksiyon" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">İmza Yaş Pastalarımız &amp; Koleksiyonumuz</h2>
+        <p class="section-desc">Mevsimsel reçeteler, sanatsal 3D heykel pastalar, kişiselleştirilmiş kutlama tasarımları ve taş değirmen ekşi mayalı ekmeklerimiz.</p>
+        <div class="gold-rule"><span class="gold-text">♪</span></div>
       </div>
 
-      <p class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-vivaldi-gold/50 text-vivaldi-goldLight text-[11px] tracking-[0.28em] uppercase font-medium mb-6">
-        <span>EST. 2024</span>
-        <span class="w-1 h-1 rounded-full bg-vivaldi-gold"></span>
-        <span>ANKARA</span>
-      </p>
-
-      <h1 class="font-display font-bold text-5xl sm:text-7xl lg:text-8xl tracking-[0.18em] gold-gradient-text leading-tight">
-        VIVALDI
-      </h1>
-      <p class="mt-2 font-sans text-xs sm:text-sm tracking-[0.38em] text-vivaldi-goldLight uppercase">
-        Patisserie &amp; Boulangerie
-      </p>
-
-      <div class="gold-divider my-8 max-w-md mx-auto">
-        <span class="text-vivaldi-gold text-xl font-serif">♪</span>
+      <div class="toolbar">
+        <div class="filter-tabs" id="filter-tabs">
+          <button class="filter-tab active" onclick="setCategory('all')">Tümü</button>
+          <button class="filter-tab" onclick="setCategory('imza')">İmza Yaş Pastalarımız</button>
+          <button class="filter-tab" onclick="setCategory('heykel')">3D Heykel Pastalar</button>
+          <button class="filter-tab" onclick="setCategory('kisisel')">Kişiselleştirilmiş Pastalar</button>
+          <button class="filter-tab" onclick="setCategory('ekmek')">Artizan Ekmekler</button>
+        </div>
+        <div class="view-toggle">
+          <button class="view-btn active" id="view-card-btn" onclick="setViewMode('card')">Kart Görünümü</button>
+          <button class="view-btn" id="view-list-btn" onclick="setViewMode('list')">Liste Görünümü</button>
+        </div>
       </div>
 
-      <p class="font-serif italic text-2xl sm:text-3xl text-vivaldi-cream/95 max-w-2xl mx-auto">
-        “Her dilimde bir mevsim, her fırında bir nota.”
-      </p>
-
-      <p class="mt-4 text-xs sm:text-sm text-vivaldi-cream/70 tracking-[0.16em] uppercase">
-        Yaş Pastalar &bull; Bespoke Atelier &bull; Artizan Ekmekler
-      </p>
-
-      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="#imza-pastalar" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-vivaldi-gold text-vivaldi-green font-semibold text-sm tracking-wide hover:bg-vivaldi-goldLight transition shadow-lg">
-          Menüyü Keşfet
-        </a>
-        <a href="#siparis" class="w-full sm:w-auto px-8 py-3.5 rounded-full border border-vivaldi-gold text-vivaldi-goldLight font-medium text-sm tracking-wide hover:bg-vivaldi-gold/10 transition">
-          Özel Sipariş Oluştur
-        </a>
-      </div>
+      <div id="products-container" class="products-grid"></div>
     </div>
   </section>
 
-  <!-- ================= İMZA YAŞ PASTALARIMIZ ================= -->
-  <section id="imza-pastalar" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-    <div class="text-center max-w-3xl mx-auto mb-12">
-      <p class="text-xs tracking-[0.28em] uppercase text-vivaldi-goldDark font-semibold mb-2">Bölüm 01</p>
-      <h2 class="font-display text-3xl sm:text-5xl font-bold text-vivaldi-green tracking-wide">İmza Yaş Pastalarımız</h2>
-      <div class="gold-divider my-4">
-        <span class="text-vivaldi-gold text-sm">❖</span>
+  <!-- Mekan & Operasyon -->
+  <section id="mekan" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Mekan &amp; Operasyon</h2>
+        <p class="section-desc">Klasik cephe mimarimiz, şeffaf üretim atölyemiz ve iklim kontrollü saklama altyapımız.</p>
+        <div class="gold-rule"><span class="gold-text">✦</span></div>
       </div>
-      <p class="text-vivaldi-green/80 text-sm sm:text-base leading-relaxed">
-        Mevsimsel taze meyveler, Belçika çikolatası ve el yapımı katmanlarla hazırlanan özel reçetelerimiz.
-      </p>
-    </div>
-
-    <!-- Filter Buttons -->
-    <div class="flex flex-wrap items-center justify-center gap-2.5 mb-10">
-      <button onclick="filterSignature('all')" data-filter="all" class="sig-filter-btn px-5 py-2 rounded-full text-xs sm:text-sm font-medium border border-vivaldi-gold bg-vivaldi-green text-vivaldi-cream transition">
-        Tümü (4)
-      </button>
-      <button onclick="filterSignature('meyveli')" data-filter="meyveli" class="sig-filter-btn px-5 py-2 rounded-full text-xs sm:text-sm font-medium border border-vivaldi-gold/50 text-vivaldi-green hover:bg-vivaldi-creamDark transition">
-        Meyveli & Ferah
-      </button>
-      <button onclick="filterSignature('cikolatali')" data-filter="cikolatali" class="sig-filter-btn px-5 py-2 rounded-full text-xs sm:text-sm font-medium border border-vivaldi-gold/50 text-vivaldi-green hover:bg-vivaldi-creamDark transition">
-        Çikolatalı & Yoğun
-      </button>
-      <button onclick="filterSignature('klasik')" data-filter="klasik" class="sig-filter-btn px-5 py-2 rounded-full text-xs sm:text-sm font-medium border border-vivaldi-gold/50 text-vivaldi-green hover:bg-vivaldi-creamDark transition">
-        Bal & Fıstık
-      </button>
-    </div>
-
-    <!-- Cards Grid -->
-    <div id="signature-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <!-- Populated by JavaScript -->
-    </div>
-  </section>
-
-  <!-- ================= 3D HEYKEL PASTALAR ================= -->
-  <section id="heykel-pastalar" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-vivaldi-green text-vivaldi-cream relative">
-    <div class="max-w-7xl mx-auto">
-      <div class="text-center max-w-3xl mx-auto mb-14">
-        <p class="text-xs tracking-[0.28em] uppercase text-vivaldi-goldLight font-semibold mb-2">Bölüm 02</p>
-        <h2 class="font-display text-3xl sm:text-5xl font-bold gold-gradient-text tracking-wide">3D Heykel Pastalar</h2>
-        <div class="gold-divider my-4">
-          <span class="text-vivaldi-gold text-sm">❖</span>
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-icon">🏛️</div>
+          <h3>Dış Cephe</h3>
+          <p>Derin orman yeşili ahşap doğrama, altın varak tabela ve günlük taze ürünlerin sergilendiği klasik vitrin.</p>
         </div>
-        <p class="text-vivaldi-cream/80 text-sm sm:text-base leading-relaxed">
-          Tamamen yenilebilir el işçiliğiyle hazırlanan tematik, sanatsal ve üç boyutlu özel tasarım heykel pastalar.
-        </p>
-      </div>
-
-      <div id="sculptural-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <!-- Populated by JavaScript -->
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= KİŞİSELLEŞTİRİLMİŞ PASTALAR ================= -->
-  <section id="kisisellestirilmis" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-    <div class="text-center max-w-3xl mx-auto mb-14">
-      <p class="text-xs tracking-[0.28em] uppercase text-vivaldi-goldDark font-semibold mb-2">Bölüm 03 &bull; Bespoke Atelier</p>
-      <h2 class="font-display text-3xl sm:text-5xl font-bold text-vivaldi-green tracking-wide">Kişiselleştirilmiş Pastalar</h2>
-      <div class="gold-divider my-4">
-        <span class="text-vivaldi-gold text-sm">❖</span>
-      </div>
-      <p class="text-vivaldi-green/80 text-sm sm:text-base leading-relaxed">
-        Özel günler, davetler ve kutlamalar için monogram, doku ve tematik tasarım seçenekleriyle size özel hazırlanan koleksiyonumuz.
-      </p>
-    </div>
-
-    <div id="bespoke-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <!-- Populated by JavaScript -->
-    </div>
-  </section>
-
-  <!-- ================= ARTİZAN EKMEKLER ================= -->
-  <section id="ekmekler" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-vivaldi-creamDark/70 border-y border-vivaldi-gold/35">
-    <div class="max-w-7xl mx-auto">
-      <div class="text-center max-w-3xl mx-auto mb-14">
-        <p class="text-xs tracking-[0.28em] uppercase text-vivaldi-goldDark font-semibold mb-2">Bölüm 04 &bull; Boulangerie</p>
-        <h2 class="font-display text-3xl sm:text-5xl font-bold text-vivaldi-green tracking-wide">Artizan Ekmekler</h2>
-        <div class="gold-divider my-4">
-          <span class="text-vivaldi-gold text-sm">❖</span>
+        <div class="info-card">
+          <div class="info-icon">☕</div>
+          <h3>İç Mekan &amp; Servis</h3>
+          <p>Sıcak salon atmosferi, mermer masalar ve özenle kurgulanmış masa hizmeti ile butik patisserie deneyimi.</p>
         </div>
-        <p class="text-vivaldi-green/80 text-sm sm:text-base leading-relaxed">
-          Taş değirmende öğütülmüş unlar ve doğal ekşi maya ile 36 saatlik soğuk fermantasyon sonucu fırınlanan ekmeklerimiz.
-        </p>
-      </div>
-
-      <div id="breads-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <!-- Populated by JavaScript -->
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= MENÜ KİTAP TASARIMI & MEKAN / OPERASYON MİMARİSİ ================= -->
-  <section id="mekan" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-    <div class="text-center max-w-3xl mx-auto mb-14">
-      <p class="text-xs tracking-[0.28em] uppercase text-vivaldi-goldDark font-semibold mb-2">Bölüm 05</p>
-      <h2 class="font-display text-3xl sm:text-5xl font-bold text-vivaldi-green tracking-wide">Menü &amp; Mekan Mimarisi</h2>
-      <div class="gold-divider my-4">
-        <span class="text-vivaldi-gold text-sm">❖</span>
-      </div>
-      <p class="text-vivaldi-green/80 text-sm sm:text-base leading-relaxed">
-        Klasik İngiliz cephesi, ciltli ve altın varaklı menü kitap serimiz, şeffaf üretim atölyesi ve iklim kontrollü depolama altyapımız.
-      </p>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <!-- Card 1 -->
-      <div class="gold-border-double bg-white rounded-sm p-6 card-hover flex flex-col justify-between">
-        <div>
-          <span class="text-[11px] font-semibold tracking-[0.2em] uppercase text-vivaldi-goldDark">01 &bull; Cephe</span>
-          <h3 class="font-serif text-2xl font-bold text-vivaldi-green mt-2">Dış Cephe</h3>
-          <p class="text-sm text-vivaldi-green/75 mt-3 leading-relaxed">
-            Koyu orman yeşili ahşap doğramalar, altın varaklı Vivaldi tabelası ve sıcak vitrin aydınlatmasıyla klasik vitrin ve teslimat alanı.
-          </p>
+        <div class="info-card">
+          <div class="info-icon">👨‍🍳</div>
+          <h3>Şeffaf Mutfak</h3>
+          <p>Cam bölmeli canlı pasta ve fırın atölyesinde şeflerimizin günlük üretim sürecini yakından izleyebilirsiniz.</p>
         </div>
-        <div class="mt-5 pt-4 border-t border-vivaldi-gold/30 text-xs text-vivaldi-goldDark font-medium">
-          Klasik Vitrin &amp; Teslimat Alanı
-        </div>
-      </div>
-
-      <!-- Card 2 -->
-      <div class="gold-border-double bg-white rounded-sm p-6 card-hover flex flex-col justify-between">
-        <div>
-          <span class="text-[11px] font-semibold tracking-[0.2em] uppercase text-vivaldi-goldDark">02 &bull; Salon</span>
-          <h3 class="font-serif text-2xl font-bold text-vivaldi-green mt-2">İç Mekan &amp; Servis</h3>
-          <p class="text-sm text-vivaldi-green/75 mt-3 leading-relaxed">
-            Mermer masalar, pirinç detaylar, özenle hazırlanmış ciltli menü kitap serimiz ve güleryüzlü masa hizmetimizle sıcak salon deneyimi.
-          </p>
-        </div>
-        <div class="mt-5 pt-4 border-t border-vivaldi-gold/30 text-xs text-vivaldi-goldDark font-medium">
-          Sıcak Salon &amp; Masa Hizmeti
-        </div>
-      </div>
-
-      <!-- Card 3 -->
-      <div class="gold-border-double bg-white rounded-sm p-6 card-hover flex flex-col justify-between">
-        <div>
-          <span class="text-[11px] font-semibold tracking-[0.2em] uppercase text-vivaldi-goldDark">03 &bull; Üretim</span>
-          <h3 class="font-serif text-2xl font-bold text-vivaldi-green mt-2">Şeffaf Mutfak</h3>
-          <p class="text-sm text-vivaldi-green/75 mt-3 leading-relaxed">
-            Misafirlerimizin cam bölmeler ardında şeflerimizin pasta süsleme ve ekmek fırınlama süreçlerini canlı izleyebildiği hijyenik atölye.
-          </p>
-        </div>
-        <div class="mt-5 pt-4 border-t border-vivaldi-gold/30 text-xs text-vivaldi-goldDark font-medium">
-          Canlı Pasta &amp; Fırın Atölyesi
-        </div>
-      </div>
-
-      <!-- Card 4 -->
-      <div class="gold-border-double bg-white rounded-sm p-6 card-hover flex flex-col justify-between">
-        <div>
-          <span class="text-[11px] font-semibold tracking-[0.2em] uppercase text-vivaldi-goldDark">04 &bull; Altyapı</span>
-          <h3 class="font-serif text-2xl font-bold text-vivaldi-green mt-2">Soğuk Depo &amp; Kiler</h3>
-          <p class="text-sm text-vivaldi-green/75 mt-3 leading-relaxed">
-            +4°C sabit sıcaklıkta çalışan profesyonel soğuk hava deposu ve taş değirmen unları için düzenlenmiş iklim kontrollü saklama alanı.
-          </p>
-        </div>
-        <div class="mt-5 pt-4 border-t border-vivaldi-gold/30 text-xs text-vivaldi-goldDark font-medium">
-          İklim Kontrollü Saklama Alanı
+        <div class="info-card">
+          <div class="info-icon">❄️</div>
+          <h3>Soğuk Depo &amp; Kiler</h3>
+          <p>Sıcaklık ve nem kontrollü saklama alanlarımızda ham maddelerimiz en yüksek tazelikte muhafaza edilir.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= SATIN ALMA, TESLİM ALMA & EKİBİMİZ ================= -->
-  <section id="ekibimiz" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-vivaldi-creamDark/60 border-t border-vivaldi-gold/35">
-    <div class="max-w-7xl mx-auto">
-      <div class="text-center max-w-3xl mx-auto mb-14">
-        <p class="text-xs tracking-[0.28em] uppercase text-vivaldi-goldDark font-semibold mb-2">Bölüm 06</p>
-        <h2 class="font-display text-3xl sm:text-5xl font-bold text-vivaldi-green tracking-wide">Satın Alma, Teslim Alma &amp; Ekibimiz</h2>
-        <div class="gold-divider my-4">
-          <span class="text-vivaldi-gold text-sm">❖</span>
-        </div>
-        <p class="text-vivaldi-green/80 text-sm sm:text-base leading-relaxed">
-          Tedarik yönetimi, sipariş teslimatı ve Vivaldi marka standartlarını her gün yaşatan profesyonel kadromuz.
-        </p>
+  <!-- Satın Alma & Ekibimiz -->
+  <section id="ekibimiz" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Satın Alma &amp; Ekibimiz</h2>
+        <p class="section-desc">Tedarik zinciri, kalite kontrol ve marka standartlarımızı her gün yaşatan kadromuz.</p>
+        <div class="gold-rule"><span class="gold-text">♫</span></div>
       </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-icon">📋</div>
+          <h3>Satın Alma &amp; Teslim Alma</h3>
+          <p>Mevsimsel meyveler, Belçika çikolatası ve taş değirmen unları titiz kalite kontrol süreçlerinden geçerek mutfağımıza kabul edilir.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">👑</div>
+          <h3>Baş Pasta Şefi İrem Nisa Cihan</h3>
+          <p>Sanatsal 3D heykel pastalar, imza reçeteler ve kişiselleştirilmiş kutlama tasarımlarına liderlik eden Pastry Chef’imiz ve ekibimiz.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">🤝</div>
+          <h3>Servis &amp; Misafir Deneyimi</h3>
+          <p>Her ziyaretinizde ve özel gün siparişinizde sıcak, zarif ve zamanında hizmet sunan deneyimli ekibimizle yanınızdayız.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <!-- Team Card: Pastry Chef -->
-        <div class="gold-border-double bg-white rounded-sm p-8 card-hover">
-          <div class="flex items-start gap-5">
-            <div class="w-16 h-16 shrink-0 rounded-full bg-vivaldi-green text-vivaldi-goldLight flex items-center justify-center font-serif text-2xl font-bold border border-vivaldi-gold">
-              İNC
-            </div>
-            <div>
-              <span class="text-[11px] font-semibold tracking-[0.2em] uppercase text-vivaldi-goldDark">Baş Pasta Şefi &bull; Pastry Chef</span>
-              <h3 class="font-serif text-3xl font-bold text-vivaldi-green mt-1">İrem Nisa Cihan</h3>
-              <p class="text-sm text-vivaldi-green/75 mt-3 leading-relaxed">
-                İmza yaş pastalarımız, 3D heykel pasta tasarımlarımız ve kişiselleştirilmiş pasta atölyemizin yaratıcı lideri. Servis ekibimizle birlikte her tabakta kusursuz lezzet ve estetik dengesini kurar.
-              </p>
-              <div class="mt-4 inline-flex items-center gap-2 text-xs font-medium text-vivaldi-green bg-vivaldi-creamDark px-3 py-1.5 rounded-full border border-vivaldi-gold/40">
-                <span>★ Baş Pasta Şefi &amp; Servis Ekibi</span>
-              </div>
-            </div>
+  <!-- Custom Order Form -->
+  <section id="ozel-siparis" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Özel Sipariş &amp; Talep Formu</h2>
+        <p class="section-desc">3D heykel pastalar, kişiselleştirilmiş kutlama tasarımları ve kurumsal etkinlikler için talebinizi iletin.</p>
+      </div>
+      <form class="form-card" onsubmit="submitOrder(event)">
+        <div class="form-grid two">
+          <div class="field">
+            <label for="ord-name">Ad Soyad</label>
+            <input id="ord-name" class="input" type="text" required placeholder="Örn: Aylin Yılmaz" />
+          </div>
+          <div class="field">
+            <label for="ord-phone">Telefon</label>
+            <input id="ord-phone" class="input" type="tel" required placeholder="05xx xxx xx xx" />
           </div>
         </div>
-
-        <!-- Team Card: Purchasing & Receiving -->
-        <div class="gold-border-double bg-white rounded-sm p-8 card-hover">
-          <div class="flex items-start gap-5">
-            <div class="w-16 h-16 shrink-0 rounded-full bg-vivaldi-green text-vivaldi-goldLight flex items-center justify-center font-serif text-2xl font-bold border border-vivaldi-gold">
-              ST
-            </div>
-            <div>
-              <span class="text-[11px] font-semibold tracking-[0.2em] uppercase text-vivaldi-goldDark">Operasyon &amp; Lojistik</span>
-              <h3 class="font-serif text-3xl font-bold text-vivaldi-green mt-1">Satın Alma &amp; Teslim Alma</h3>
-              <p class="text-sm text-vivaldi-green/75 mt-3 leading-relaxed">
-                Hammaddelerin tazelik ve menşe kontrolünden, özel siparişlerin soğuk zincirle güvenle teslimatına kadar tüm süreçleri yöneten kurumsal koordinasyon birimimiz.
-              </p>
-              <div class="mt-4 inline-flex items-center gap-2 text-xs font-medium text-vivaldi-green bg-vivaldi-creamDark px-3 py-1.5 rounded-full border border-vivaldi-gold/40">
-                <span>✓ Tedarik Zinciri &bull; Kalite Kontrol &bull; Koordinasyon</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= INTERACTIVE ÖZEL SİPARİŞ FORMU ================= -->
-  <section id="siparis" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-    <div class="gold-border-double bg-white rounded-sm p-6 sm:p-10 lg:p-12 shadow-sm">
-      <div class="text-center mb-10">
-        <p class="text-xs tracking-[0.28em] uppercase text-vivaldi-goldDark font-semibold mb-2">Ankara &bull; Özel Sipariş</p>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-vivaldi-green">Özel Sipariş &amp; Davet Talebi</h2>
-        <p class="text-sm text-vivaldi-green/75 mt-2">
-          Kişiselleştirilmiş pastalar, 3D heykel pasta tasarımları veya kurumsal etkinlikler için talebinizi bırakın.
-        </p>
-      </div>
-
-      <form id="order-form" onsubmit="handleOrderSubmit(event)" class="space-y-5">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-vivaldi-green mb-1.5">Adınız Soyadınız</label>
-            <input type="text" required placeholder="Örn: Aylin Yılmaz" class="w-full px-4 py-3 rounded-sm border border-vivaldi-gold/50 bg-vivaldi-cream/50 text-vivaldi-green focus:outline-none focus:border-vivaldi-green transition text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-vivaldi-green mb-1.5">Telefon / WhatsApp</label>
-            <input type="tel" required placeholder="05XX XXX XX XX" class="w-full px-4 py-3 rounded-sm border border-vivaldi-gold/50 bg-vivaldi-cream/50 text-vivaldi-green focus:outline-none focus:border-vivaldi-green transition text-sm" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-vivaldi-green mb-1.5">Kategori Seçimi</label>
-            <select required class="w-full px-4 py-3 rounded-sm border border-vivaldi-gold/50 bg-vivaldi-cream/50 text-vivaldi-green focus:outline-none focus:border-vivaldi-green transition text-sm">
-              <option value="İmza Yaş Pasta">İmza Yaş Pasta</option>
-              <option value="3D Heykel Pasta">3D Heykel Pasta (Ön Sipariş)</option>
-              <option value="Kişiselleştirilmiş Pasta">Kişiselleştirilmiş Pasta</option>
-              <option value="Artizan Ekmek & Kahvaltı">Artizan Ekmek &amp; Catering</option>
-              <option value="Kurumsal Davet">Kurumsal Davet / Gala</option>
+        <div class="form-grid two" style="margin-top: 14px;">
+          <div class="field">
+            <label for="ord-product">İlgilenilen Ürün / Kategori</label>
+            <select id="ord-product" class="input">
+              <option>3D Heykel Pasta (Ön Sipariş)</option>
+              <option>Kişiselleştirilmiş Kutlama Pastası</option>
+              <option>İmza Yaş Pasta (Tam Boy)</option>
+              <option>Artizan Ekmek (Toplu Sipariş)</option>
+              <option>Kurumsal Davet / Gala</option>
             </select>
           </div>
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-vivaldi-green mb-1.5">Teslim Tarihi</label>
-            <input type="date" required class="w-full px-4 py-3 rounded-sm border border-vivaldi-gold/50 bg-vivaldi-cream/50 text-vivaldi-green focus:outline-none focus:border-vivaldi-green transition text-sm" />
+          <div class="field">
+            <label for="ord-date">Teslim Tarihi</label>
+            <input id="ord-date" class="input" type="date" required />
           </div>
         </div>
-
-        <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-vivaldi-green mb-1.5">Tasarım Notu / İstekleriniz</label>
-          <textarea rows="4" required placeholder="Kişi sayısı, tercih ettiğiniz lezzet, monogram veya tema detaylarını paylaşabilirsiniz..." class="w-full px-4 py-3 rounded-sm border border-vivaldi-gold/50 bg-vivaldi-cream/50 text-vivaldi-green focus:outline-none focus:border-vivaldi-green transition text-sm"></textarea>
+        <div class="field" style="margin-top: 14px;">
+          <label for="ord-note">Tasarım / Lezzet Notu</label>
+          <textarea id="ord-note" class="input" rows="3" placeholder="Kişi sayısı, tema, monogram veya özel mesajınızı yazın..."></textarea>
         </div>
-
-        <button type="submit" class="w-full py-3.5 rounded-full bg-vivaldi-green text-vivaldi-cream border border-vivaldi-gold/60 font-semibold text-sm tracking-wide hover:bg-vivaldi-dark transition shadow-md">
-          Sipariş Talebini Gönder
-        </button>
-
-        <div id="order-confirmation" class="hidden mt-4 p-4 rounded-sm bg-vivaldi-green/5 border border-vivaldi-green/30 text-vivaldi-green text-sm text-center font-medium">
-          Teşekkür ederiz! Özel sipariş talebiniz Vivaldi Satın Alma &amp; Teslim Alma ekibimize iletildi. En kısa sürede sizinle iletişime geçeceğiz.
+        <div style="margin-top: 18px; text-align: right;">
+          <button type="submit" class="btn btn-primary">Sipariş Talebini Gönder</button>
         </div>
       </form>
     </div>
   </section>
 
-  <!-- ================= FOOTER ================= -->
-  <footer class="bg-vivaldi-green text-vivaldi-cream border-t border-vivaldi-gold/50 py-14 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 text-center md:text-left">
-      <div>
-        <div class="font-display font-bold text-2xl tracking-[0.2em] gold-gradient-text">VIVALDI</div>
-        <div class="text-[10px] tracking-[0.28em] text-vivaldi-goldLight uppercase mt-1">Patisserie &amp; Boulangerie</div>
-        <p class="font-serif italic text-lg text-vivaldi-cream/90 mt-4">“Her dilimde bir mevsim, her fırında bir nota.”</p>
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand-link" style="color: #faf6ee;">
+        <div class="brand-badge">
+          <img id="footer-logo-img" class="hidden" alt="Vivaldi Logo" />
+          <svg id="footer-logo-svg" class="logo-svg-footer" width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 16L32 48L46 16" stroke="#C8A96B" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M32 10C36 10 38.5 13 38.5 16.5C38.5 21 32 23.5 32 28" stroke="#E5CB94" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="32" cy="14" r="2" fill="#E5CB94"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title" style="color: var(--gold-light);">VIVALDI</div>
+          <div id="footer-slogan" style="font-family: var(--serif); font-style: italic; font-size: 13px; opacity: 0.85;">
+            “Her dilimde bir mevsim, her fırında bir nota.”
+          </div>
+        </div>
       </div>
-      <div>
-        <h4 class="text-xs font-semibold uppercase tracking-[0.24em] text-vivaldi-goldLight mb-3">İletişim &amp; Adres</h4>
-        <p class="text-sm text-vivaldi-cream/80 leading-relaxed">
-          Ankara, Türkiye (Est. 2024)<br/>
-          Her gün: 08:30 – 22:00<br/>
-          Tel: +90 (312) 000 00 00<br/>
-          E-posta: info@vivaldipatisserie.com
-        </p>
+      <div style="display: flex; align-items: center; gap: 10px; font-size: 13px; opacity: 0.85;">
+        <span>EST. 2024 &bull; Ankara</span>
       </div>
-      <div class="md:text-right">
-        <h4 class="text-xs font-semibold uppercase tracking-[0.24em] text-vivaldi-goldLight mb-3">Koleksiyonlar</h4>
-        <ul class="space-y-1.5 text-sm text-vivaldi-cream/80">
-          <li><a href="#imza-pastalar" class="hover:text-vivaldi-goldLight transition">İmza Yaş Pastalarımız</a></li>
-          <li><a href="#heykel-pastalar" class="hover:text-vivaldi-goldLight transition">3D Heykel Pastalar</a></li>
-          <li><a href="#kisisellestirilmis" class="hover:text-vivaldi-goldLight transition">Kişiselleştirilmiş Pastalar</a></li>
-          <li><a href="#ekmekler" class="hover:text-vivaldi-goldLight transition">Artizan Ekmekler</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="max-w-7xl mx-auto mt-10 pt-6 border-t border-vivaldi-gold/25 text-center text-xs text-vivaldi-cream/60">
-      &copy; 2026 Vivaldi Patisserie &amp; Boulangerie — Tüm hakları saklıdır.
     </div>
   </footer>
 
-  <!-- ================= DETAIL MODAL (3D Heykel Pastalar) ================= -->
-  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-    <div class="bg-vivaldi-cream max-w-lg w-full rounded-sm gold-border-double p-7 relative shadow-2xl">
-      <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-vivaldi-green text-vivaldi-cream flex items-center justify-center hover:bg-vivaldi-dark transition" aria-label="Kapat">&times;</button>
-      <span class="inline-block px-3 py-1 rounded-full bg-vivaldi-green text-vivaldi-goldLight text-[10px] tracking-[0.2em] uppercase font-semibold mb-3">
-        Ön Sipariş &bull; Özel Tasarım
-      </span>
-      <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold text-vivaldi-green"></h3>
-      <p id="modal-subtitle" class="text-sm text-vivaldi-goldDark font-medium mt-1"></p>
-      <div class="gold-divider my-4"></div>
-      <p id="modal-desc" class="text-sm text-vivaldi-green/85 leading-relaxed"></p>
-      <div class="mt-6 flex flex-col sm:flex-row gap-3">
-        <a href="#siparis" onclick="closeModal()" class="flex-1 text-center py-2.5 rounded-full bg-vivaldi-green text-vivaldi-cream text-sm font-medium hover:bg-vivaldi-dark transition">Özel Teklif Al</a>
-        <button onclick="closeModal()" class="flex-1 py-2.5 rounded-full border border-vivaldi-gold text-vivaldi-green text-sm font-medium hover:bg-vivaldi-creamDark transition">Kapat</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= SHOPPING CART DRAWER ================= -->
-  <div id="cart-backdrop" onclick="toggleCart()" class="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs hidden transition-opacity"></div>
-  <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-vivaldi-cream border-l border-vivaldi-gold/60 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
-    <div class="p-6 bg-vivaldi-green text-vivaldi-cream flex items-center justify-between border-b border-vivaldi-gold/40">
-      <div>
-        <h3 class="font-display text-xl font-bold gold-gradient-text">Sipariş Sepetiniz</h3>
-        <p class="text-xs text-vivaldi-cream/70 mt-0.5">Vivaldi Patisserie &amp; Boulangerie</p>
-      </div>
-      <button onclick="toggleCart()" class="w-9 h-9 rounded-full border border-vivaldi-gold/50 text-vivaldi-cream flex items-center justify-center hover:bg-vivaldi-gold/20 transition text-lg">&times;</button>
-    </div>
-
-    <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
-      <!-- Populated by JS -->
-    </div>
-
-    <div class="p-6 bg-white border-t border-vivaldi-gold/40 space-y-4">
-      <div class="flex items-center justify-between text-base font-semibold text-vivaldi-green">
-        <span>Toplam Tutar</span>
-        <span id="cart-total" class="font-display text-xl">0 TL</span>
-      </div>
-      <a href="#siparis" onclick="toggleCart()" class="block w-full text-center py-3 rounded-full bg-vivaldi-green text-vivaldi-cream font-semibold text-sm hover:bg-vivaldi-dark transition shadow-md">
-        Siparişi Tamamla / Talep Oluştur
-      </a>
-    </div>
-  </aside>
-
-  <!-- ================= TOAST NOTIFICATION ================= -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-vivaldi-green text-vivaldi-goldLight border border-vivaldi-gold text-xs sm:text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-opacity duration-300">
-    Ürün sepete eklendi
-  </div>
-
-  <!-- ================= APPLICATION SCRIPT ================= -->
-  <script>
-    const signatureCakes = [
-      {
-        id: 'primavera',
-        name: 'Primavera Framboaz',
-        category: 'meyveli',
-        ingredients: 'Vanilyalı Joconde, Ahududu Confit, Mascarpone',
-        slicePrice: 240,
-        wholePrice: 1650,
-        note: '6-8 Kişilik',
-      },
-      {
-        id: 'medovik',
-        name: 'Medovik Allegro',
-        category: 'klasik',
-        ingredients: 'Doğal Bal Katmanları, Ekşi Krema, Ceviz',
-        slicePrice: 230,
-        wholePrice: 1550,
-        note: '6-8 Kişilik',
-      },
-      {
-        id: 'nocturne',
-        name: 'Nocturne Noir',
-        category: 'cikolatali',
-        ingredients: '%70 Bitter Ganaj, Espresso, Fındık Pralin',
-        slicePrice: 250,
-        wholePrice: 1700,
-        note: '6-8 Kişilik',
-      },
-      {
-        id: 'bergamot',
-        name: 'Bergamot & Pistachio',
-        category: 'klasik',
-        ingredients: 'Antep Fıstığı Kreması, Bergamot Curd, Kadayıf',
-        slicePrice: 245,
-        wholePrice: 1680,
-        note: '6-8 Kişilik',
-      }
-    ];
-
-    const sculpturalCakes = [
-      {
-        title: "Gran Piano Vivaldi",
-        subtitle: "Barok Kuyruklu Piyano 3D Heykel Pasta • Vanilya & Karamel",
-        desc: "Tamamen yenilebilir çikolata ve şeker hamuru işçiliğiyle inşa edilen Barok kuyruklu piyano formumuz. Madagaskar vanilyası ve el yapımı tuzlu karamel katmanlarıyla hazırlanır. En az 10 gün öncesinden ön sipariş gerektirir."
-      },
-      {
-        title: "L'Arpa di Vivaldi",
-        subtitle: "Altın Barok Arp 3D Heykel Pasta • Fıstık, Beyaz Çikolata & Limon",
-        desc: "Yenilebilir altın varak dokusu ve ince işçilikli telleriyle gerçek bir Barok arp heykeli. İç katmanlarında Antep fıstığı kreması, beyaz çikolatalı ganaj ve ferah limon curd bulunur."
-      },
-      {
-        title: "Maschera di Venezia",
-        subtitle: "Venedik Maskesi 3D Heykel Pasta • Bitter Çikolata & İncir",
-        desc: "Venedik karnavalının zarafetini yansıtan el boyaması maske ve kadife dokulu sandık tasarımı. %70 bitter Belçika çikolatası ve karamelize Ege inciri ile dengelenmiştir."
-      },
-      {
-        title: "Le Quattro Stagioni",
-        subtitle: "Antika Kitap & Saat 3D Heykel Pasta • Vanilya, Ceviz & Kahve",
-        desc: "Antonio Vivaldi'nin Dört Mevsim eserine saygı duruşu niteliğinde, antika deri ciltli nota kitapları ve cep saati detayı. Kahveli ganaj, kavrulmuş ceviz ve vanilya aromalı özel reçete."
-      }
-    ];
-
-    const bespokeCakes = [
-      {
-        name: "Artisanal & Sculptural",
-        desc: "Sanatsal & Tematik • Özel Tasarım",
-        priceLabel: "2.400 TL'den Başlayan",
-        price: 2400
-      },
-      {
-        name: "Solo & Duo Mini",
-        desc: "1-2 Kişilik Butik Kutlama Pastaları",
-        priceLabel: "320 TL / Adet",
-        price: 320
-      },
-      {
-        name: "Botanique & Monogram",
-        desc: "Doğal Yenilebilir Çiçek & Kaligrafi",
-        priceLabel: "1.850 TL'den Başlayan",
-        price: 1850
-      },
-      {
-        name: "Opera & Gala",
-        desc: "Çok Katlı Davet & Altın Varak",
-        priceLabel: "Ön Sipariş / Özel Teklif",
-        price: null
-      }
-    ];
-
-    const artisanBreads = [
-      {
-        id: 'cavdar',
-        name: 'Çavdar & Ay Çekirdeği',
-        desc: 'Yoğun Çavdar Oranı, Kavrulmuş Çekirdek, Tok Gövde',
-        price: 135
-      },
-      {
-        id: 'ceviz-incir',
-        name: 'Cevizli & Kuru İncirli',
-        desc: 'Kavrulmuş Tam Ceviz, Ege İnciri, Tarçın Dokunuşu',
-        price: 160
-      },
-      {
-        id: 'sogan-biberiye',
-        name: 'Karamelize Soğan & Biberiye',
-        desc: 'Ekşi Mayalı Hamur, Fırınlanmış Arpacık Soğan, Biberiye',
-        price: 145
-      },
-      {
-        id: 'sourdough',
-        name: 'Country Sourdough',
-        desc: '%80 Taş Değirmen Buğdayı, %20 Tam Buğday, 36 Saat Fermantasyon',
-        price: 120
-      }
-    ];
-
-    let cart = [];
-
-    function formatTL(num) {
-      return num.toLocaleString('tr-TR') + ' TL';
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.remove('opacity-0');
-      setTimeout(() => toast.classList.add('opacity-0'), 2200);
-    }
-
-    function renderSignature(filter = 'all') {
-      const grid = document.getElementById('signature-grid');
-      const items = filter === 'all' ? signatureCakes : signatureCakes.filter(c => c.category === filter);
-      grid.innerHTML = items.map(cake => `
-        <article class="gold-border-double bg-white rounded-sm p-6 card-hover flex flex-col justify-between">
+  <!-- Admin Panel Modal -->
+  <div id="admin-overlay" class="overlay hidden" onclick="closeAdmin(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div class="brand-badge" style="width:36px;height:36px;">
+            <img id="admin-logo-img" class="hidden" alt="Admin Logo" />
+            <span id="admin-logo-fallback" class="serif" style="color:var(--gold-light);font-weight:700;">V</span>
+          </div>
           <div>
-            <div class="w-10 h-10 rounded-full bg-vivaldi-creamDark border border-vivaldi-gold/60 flex items-center justify-center text-vivaldi-green font-serif font-bold mb-4">
-              V
-            </div>
-            <h3 class="font-serif text-2xl font-bold text-vivaldi-green leading-snug">${cake.name}</h3>
-            <p class="text-sm text-vivaldi-green/75 mt-2 leading-relaxed">${cake.ingredients}</p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-vivaldi-gold/30">
-            <div class="flex items-baseline justify-between text-xs text-vivaldi-green/80 mb-3">
-              <span><strong>${formatTL(cake.slicePrice)}</strong> / Dilim</span>
-              <span class="text-vivaldi-goldDark font-semibold">${formatTL(cake.wholePrice)} (${cake.note})</span>
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <button onclick="addToCart('${cake.name} (Dilim)', ${cake.slicePrice})" class="py-2 rounded-full border border-vivaldi-gold text-vivaldi-green text-xs font-semibold hover:bg-vivaldi-creamDark transition">
-                + Dilim Ekle
-              </button>
-              <button onclick="addToCart('${cake.name} (Bütün)', ${cake.wholePrice})" class="py-2 rounded-full bg-vivaldi-green text-vivaldi-cream text-xs font-semibold hover:bg-vivaldi-dark transition">
-                + Bütün Ekle
-              </button>
-            </div>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    function filterSignature(cat) {
-      document.querySelectorAll('.sig-filter-btn').forEach(btn => {
-        if (btn.dataset.filter === cat) {
-          btn.classList.add('bg-vivaldi-green', 'text-vivaldi-cream');
-          btn.classList.remove('text-vivaldi-green');
-        } else {
-          btn.classList.remove('bg-vivaldi-green', 'text-vivaldi-cream');
-          btn.classList.add('text-vivaldi-green');
-        }
-      });
-      renderSignature(cat);
-    }
-
-    function renderSculptural() {
-      const grid = document.getElementById('sculptural-grid');
-      grid.innerHTML = sculpturalCakes.map((item, idx) => `
-        <article class="border border-vivaldi-gold/50 bg-vivaldi-dark/70 rounded-sm p-6 card-hover flex flex-col justify-between">
-          <div>
-            <span class="inline-block px-3 py-1 rounded-full border border-vivaldi-gold/50 text-vivaldi-goldLight text-[10px] tracking-[0.18em] uppercase font-medium mb-4">
-              Ön Sipariş &bull; Özel Tasarım
-            </span>
-            <h3 class="font-serif text-2xl font-bold gold-gradient-text">${item.title}</h3>
-            <p class="text-sm text-vivaldi-cream/80 mt-2 leading-relaxed">${item.subtitle}</p>
-          </div>
-          <button onclick="openModal(${idx})" class="mt-6 w-full py-2.5 rounded-full border border-vivaldi-gold text-vivaldi-goldLight text-xs font-semibold tracking-wide hover:bg-vivaldi-gold hover:text-vivaldi-green transition">
-            Detayları İncele
-          </button>
-        </article>
-      `).join('');
-    }
-
-    function renderBespoke() {
-      const grid = document.getElementById('bespoke-grid');
-      grid.innerHTML = bespokeCakes.map(item => `
-        <article class="gold-border-double bg-white rounded-sm p-6 card-hover flex flex-col justify-between">
-          <div>
-            <span class="text-[11px] font-semibold tracking-[0.18em] uppercase text-vivaldi-goldDark">Bespoke Atelier</span>
-            <h3 class="font-serif text-2xl font-bold text-vivaldi-green mt-2">${item.name}</h3>
-            <p class="text-sm text-vivaldi-green/75 mt-2 leading-relaxed">${item.desc}</p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-vivaldi-gold/30 flex flex-col gap-3">
-            <span class="text-sm font-bold text-vivaldi-green">${item.priceLabel}</span>
-            ${item.price
-              ? `<button onclick="addToCart('${item.name}', ${item.price})" class="w-full py-2 rounded-full bg-vivaldi-green text-vivaldi-cream text-xs font-semibold hover:bg-vivaldi-dark transition">Sepete Ekle</button>`
-              : `<a href="#siparis" class="w-full text-center py-2 rounded-full border border-vivaldi-gold text-vivaldi-green text-xs font-semibold hover:bg-vivaldi-creamDark transition">Teklif İste</a>`
-            }
-          </div>
-        </article>
-      `).join('');
-    }
-
-    function renderBreads() {
-      const grid = document.getElementById('breads-grid');
-      grid.innerHTML = artisanBreads.map(bread => `
-        <article class="gold-border-double bg-white rounded-sm p-6 card-hover flex flex-col justify-between">
-          <div>
-            <span class="text-[11px] font-semibold tracking-[0.18em] uppercase text-vivaldi-goldDark">Ekşi Maya &bull; Taş Fırın</span>
-            <h3 class="font-serif text-2xl font-bold text-vivaldi-green mt-2">${bread.name}</h3>
-            <p class="text-sm text-vivaldi-green/75 mt-2 leading-relaxed">${bread.desc}</p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-vivaldi-gold/30 flex items-center justify-between gap-2">
-            <span class="font-display text-lg font-bold text-vivaldi-green">${formatTL(bread.price)}</span>
-            <button onclick="addToCart('${bread.name}', ${bread.price})" class="px-4 py-2 rounded-full bg-vivaldi-green text-vivaldi-cream text-xs font-semibold hover:bg-vivaldi-dark transition">
-              Sepete Ekle
-            </button>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    function addToCart(name, price) {
-      const existing = cart.find(i => i.name === name);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ name, price, qty: 1 });
-      }
-      updateCartUI();
-      showToast(`${name} sepete eklendi`);
-    }
-
-    function changeQty(index, delta) {
-      cart[index].qty += delta;
-      if (cart[index].qty <= 0) {
-        cart.splice(index, 1);
-      }
-      updateCartUI();
-    }
-
-    function updateCartUI() {
-      const countEl = document.getElementById('cart-count');
-      const itemsEl = document.getElementById('cart-items');
-      const totalEl = document.getElementById('cart-total');
-
-      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
-      const totalPrice = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
-
-      countEl.textContent = totalQty;
-      totalEl.textContent = formatTL(totalPrice);
-
-      if (cart.length === 0) {
-        itemsEl.innerHTML = `<p class="text-center text-sm text-vivaldi-green/60 py-12">Sepetiniz henüz boş.<br/>Lezzetli ürünlerimizi ekleyerek sipariş önizlemenizi oluşturabilirsiniz.</p>`;
-        return;
-      }
-
-      itemsEl.innerHTML = cart.map((item, idx) => `
-        <div class="flex items-center justify-between gap-3 p-3.5 bg-white rounded-sm border border-vivaldi-gold/35">
-          <div>
-            <p class="font-serif font-bold text-base text-vivaldi-green leading-tight">${item.name}</p>
-            <p class="text-xs text-vivaldi-goldDark font-medium mt-0.5">${formatTL(item.price)}</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button onclick="changeQty(${idx}, -1)" class="w-7 h-7 rounded-full border border-vivaldi-gold/60 text-vivaldi-green font-bold hover:bg-vivaldi-creamDark transition">-</button>
-            <span class="w-5 text-center text-sm font-semibold">${item.qty}</span>
-            <button onclick="changeQty(${idx}, 1)" class="w-7 h-7 rounded-full bg-vivaldi-green text-vivaldi-cream font-bold hover:bg-vivaldi-dark transition">+</button>
+            <div class="serif" style="font-size: 19px; font-weight:700; color: var(--gold-light);">Vivaldi Yönetim Paneli</div>
+            <div style="font-size: 11px; opacity: 0.75;">Ürünler &bull; Slider &bull; Logo &bull; Siparişler</div>
           </div>
         </div>
-      `).join('');
+        <button class="btn btn-outline btn-icon" style="color:#faf6ee;border-color:var(--gold);" onclick="closeAdmin()">&times;</button>
+      </div>
+
+      <!-- Login View -->
+      <div id="admin-login" class="modal-body" style="max-width: 420px; margin: 24px auto; text-align:center;">
+        <h3 class="serif" style="font-size: 24px; margin-top: 0;">Yönetici Girişi</h3>
+        <p style="font-size: 14px; color: var(--text-muted);">Varsayılan şifre: <strong>vivaldi2026</strong></p>
+        <form onsubmit="handleAdminLogin(event)" style="display:flex; flex-direction:column; gap:12px; margin-top:16px;">
+          <input id="admin-pass" class="input" type="password" placeholder="Şifrenizi girin" />
+          <button type="submit" class="btn btn-primary">Giriş Yap</button>
+          <button type="button" class="btn btn-gold" onclick="demoLogin()">Tek Tıkla Demo Girişi</button>
+        </form>
+      </div>
+
+      <!-- Dashboard View -->
+      <div id="admin-dashboard" class="hidden" style="display:flex; flex-direction:column; flex:1; overflow:hidden;">
+        <div class="admin-tabs">
+          <button class="filter-tab active" data-atab="products" onclick="switchAdminTab('products')">Ürün Yönetimi (<span id="count-products">0</span>)</button>
+          <button class="filter-tab" data-atab="slider" onclick="switchAdminTab('slider')">Slider / Vitrin Yönetimi (<span id="count-slides">0</span>)</button>
+          <button class="filter-tab" data-atab="brand" onclick="switchAdminTab('brand')">Logo &amp; Marka Ayarları</button>
+          <button class="filter-tab" data-atab="orders" onclick="switchAdminTab('orders')">Sipariş Talepleri (<span id="count-orders">0</span>)</button>
+          <button class="btn btn-danger" style="margin-left:auto;" onclick="logoutAdmin()">Çıkış</button>
+        </div>
+
+        <div class="modal-body">
+          <!-- TAB 1: PRODUCTS -->
+          <div id="atab-products">
+            <form class="form-card" style="max-width:100%; margin-bottom:20px;" onsubmit="saveProduct(event)">
+              <h3 id="prod-form-title" class="serif" style="margin:0 0 12px;">Yeni Ürün Ekle</h3>
+              <input type="hidden" id="prod-id" />
+              <div class="form-grid two">
+                <div class="field"><label>Ürün Adı</label><input id="prod-name" class="input" required placeholder="Örn: Primavera Framboaz" /></div>
+                <div class="field">
+                  <label>Kategori</label>
+                  <select id="prod-cat" class="input">
+                    <option value="imza">İmza Yaş Pastalarımız</option>
+                    <option value="heykel">3D Heykel Pastalar</option>
+                    <option value="kisisel">Kişiselleştirilmiş Pastalar</option>
+                    <option value="ekmek">Artizan Ekmekler</option>
+                  </select>
+                </div>
+                <div class="field"><label>Fiyat Etiketi</label><input id="prod-price-label" class="input" required placeholder="Örn: 240 TL / Dilim" /></div>
+                <div class="field"><label>Sepet Fiyatı (TL - Sayı)</label><input id="prod-price" class="input" type="number" min="0" placeholder="0 = Ön Sipariş" /></div>
+              </div>
+              <div class="field" style="margin-top:12px;">
+                <label>Açıklama</label>
+                <input id="prod-desc" class="input" required placeholder="Kısa içerik açıklaması" />
+              </div>
+              <div class="upload-box" style="margin-top:12px;">
+                <div class="field">
+                  <label>Fotoğraf Yükle (Dosya Seç)</label>
+                  <input id="prod-img-file" class="input" type="file" accept="image/*" onchange="onFileChange(event, 'prod-img-preview', 'prod-img-url')" />
+                </div>
+                <div class="field">
+                  <label>veya Görsel URL</label>
+                  <input id="prod-img-url" class="input" type="url" placeholder="https://..." oninput="onUrlChange('prod-img-url', 'prod-img-preview')" />
+                </div>
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <div class="thumb-preview"><img id="prod-img-preview" class="hidden" alt="Önizleme" /><span id="prod-img-empty" style="font-size:10px;opacity:0.6;">Önizleme</span></div>
+                  <button type="button" class="btn btn-danger" onclick="clearUpload('prod-img-file','prod-img-url','prod-img-preview','prod-img-empty')">Temizle</button>
+                </div>
+              </div>
+              <div style="margin-top:14px; display:flex; gap:10px;">
+                <button type="submit" class="btn btn-primary">Ürünü Kaydet</button>
+                <button type="button" class="btn btn-outline hidden" id="prod-cancel-btn" onclick="resetProdForm()">İptal</button>
+              </div>
+            </form>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Ürün</th><th>Kategori</th><th>Fiyat</th><th style="text-align:right;">İşlem</th></tr></thead>
+                <tbody id="admin-prod-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 2: SLIDER -->
+          <div id="atab-slider" class="hidden">
+            <form class="form-card" style="max-width:100%; margin-bottom:20px;" onsubmit="saveSlide(event)">
+              <h3 id="slide-form-title" class="serif" style="margin:0 0 12px;">Yeni Slayt Ekle</h3>
+              <input type="hidden" id="slide-id" />
+              <div class="form-grid two">
+                <div class="field"><label>Başlık</label><input id="slide-title" class="input" required placeholder="Örn: VIVALDI" /></div>
+                <div class="field"><label>Alt Başlık</label><input id="slide-subtitle" class="input" required placeholder="Kısa vitrin mesajı" /></div>
+              </div>
+              <div class="upload-box" style="margin-top:12px;">
+                <div class="field">
+                  <label>Slayt Görseli Yükle</label>
+                  <input id="slide-img-file" class="input" type="file" accept="image/*" onchange="onFileChange(event, 'slide-img-preview', 'slide-img-url')" />
+                </div>
+                <div class="field">
+                  <label>veya Görsel URL</label>
+                  <input id="slide-img-url" class="input" type="url" placeholder="https://..." oninput="onUrlChange('slide-img-url', 'slide-img-preview')" />
+                </div>
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <div class="thumb-preview" style="width:96px;"><img id="slide-img-preview" class="hidden" alt="Slayt Önizleme" /><span id="slide-img-empty" style="font-size:10px;opacity:0.6;">Önizleme</span></div>
+                  <button type="button" class="btn btn-danger" onclick="clearUpload('slide-img-file','slide-img-url','slide-img-preview','slide-img-empty')">Temizle</button>
+                </div>
+              </div>
+              <div style="margin-top:14px; display:flex; gap:10px;">
+                <button type="submit" class="btn btn-primary">Slaytı Kaydet</button>
+                <button type="button" class="btn btn-outline hidden" id="slide-cancel-btn" onclick="resetSlideForm()">İptal</button>
+              </div>
+            </form>
+            <div id="admin-slides-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+          </div>
+
+          <!-- TAB 3: BRAND & LOGO -->
+          <div id="atab-brand" class="hidden">
+            <form class="form-card" style="max-width:720px;" onsubmit="saveBrand(event)">
+              <h3 class="serif" style="margin:0 0 12px;">Logo &amp; Marka Ayarları</h3>
+              <div class="upload-box">
+                <div class="field">
+                  <label>Özel Logo Yükle</label>
+                  <input id="logo-img-file" class="input" type="file" accept="image/*" onchange="onFileChange(event, 'logo-img-preview', 'logo-img-url')" />
+                </div>
+                <div class="field">
+                  <label>veya Logo URL</label>
+                  <input id="logo-img-url" class="input" type="url" placeholder="https://..." oninput="onUrlChange('logo-img-url', 'logo-img-preview')" />
+                </div>
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <div class="thumb-preview" style="border-radius:50%; background:var(--green);"><img id="logo-img-preview" class="hidden" alt="Logo Önizleme" /><span id="logo-img-empty" style="font-size:10px;color:var(--gold-light);">Logo</span></div>
+                  <button type="button" class="btn btn-outline" onclick="resetLogo()">Varsayılan SVG</button>
+                </div>
+              </div>
+              <div class="field" style="margin-top:14px;">
+                <label>Duyuru Bandı Metni &amp; Marka Sloganı</label>
+                <input id="brand-slogan-input" class="input" required />
+              </div>
+              <div style="margin-top:16px;">
+                <button type="submit" class="btn btn-primary">Ayarları Kaydet</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- TAB 4: ORDERS -->
+          <div id="atab-orders" class="hidden">
+            <div id="admin-orders-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const CAT_LABELS = {
+      imza: "İmza Yaş Pastalarımız",
+      heykel: "3D Heykel Pastalar",
+      kisisel: "Kişiselleştirilmiş Pastalar",
+      ekmek: "Artizan Ekmekler"
+    };
+
+    const DEFAULT_SLIDES = [
+      { id: "s1", title: "VIVALDI", subtitle: "Her dilimde bir mevsim, her fırında bir nota.", image: "" },
+      { id: "s2", title: "3D Heykel Pastalar", subtitle: "Tamamen yenilebilir el işçiliğiyle hazırlanan sanatsal tasarımlar.", image: "" },
+      { id: "s3", title: "Artizan Ekmekler", subtitle: "Taş değirmen unları ve 36 saat doğal ekşi maya fermantasyonu.", image: "" }
+    ];
+
+    const DEFAULT_PRODUCTS = [
+      { id: "p1", category: "imza", emoji: "🍓", image: "", name: "Primavera Framboaz", desc: "Vanilyalı Joconde, Ahududu Confit, Mascarpone", priceLabel: "240 TL / Dilim • 1.650 TL", price: 240 },
+      { id: "p2", category: "imza", emoji: "🍯", image: "", name: "Medovik Allegro", desc: "Doğal Bal Katmanları, Ekşi Krema, Ceviz", priceLabel: "230 TL / Dilim • 1.550 TL", price: 230 },
+      { id: "p3", category: "imza", emoji: "🍫", image: "", name: "Nocturne Noir", desc: "%70 Bitter Ganaj, Espresso, Fındık Pralin", priceLabel: "250 TL / Dilim • 1.700 TL", price: 250 },
+      { id: "p4", category: "imza", emoji: "🌿", image: "", name: "Bergamot & Pistachio", desc: "Antep Fıstığı Kreması, Bergamot Curd, Kadayıf", priceLabel: "245 TL / Dilim • 1.680 TL", price: 245 },
+
+      { id: "p5", category: "heykel", emoji: "🎹", image: "", name: "Gran Piano Vivaldi", desc: "Barok Kuyruklu Piyano 3D Heykel Pasta • Vanilya & Karamel", priceLabel: "Ön Sipariş", price: 0 },
+      { id: "p6", category: "heykel", emoji: "🎶", image: "", name: "L'Arpa di Vivaldi", desc: "Altın Barok Arp 3D Heykel Pasta • Fıstık, Beyaz Çikolata & Limon", priceLabel: "Ön Sipariş", price: 0 },
+      { id: "p7", category: "heykel", emoji: "🎭", image: "", name: "Maschera di Venezia", desc: "Venedik Maskesi 3D Heykel Pasta • Bitter Çikolata & İncir", priceLabel: "Ön Sipariş", price: 0 },
+      { id: "p8", category: "heykel", emoji: "🕰️", image: "", name: "Le Quattro Stagioni", desc: "Antika Kitap & Saat 3D Heykel Pasta • Vanilya, Ceviz & Kahve", priceLabel: "Ön Sipariş", price: 0 },
+
+      { id: "p9", category: "kisisel", emoji: "🎨", image: "", name: "Artisanal & Sculptural", desc: "Sanatsal & Tematik • Özel Tasarım", priceLabel: "2.400 TL'den Başlayan", price: 2400 },
+      { id: "p10", category: "kisisel", emoji: "🎂", image: "", name: "Solo & Duo Mini", desc: "1-2 Kişilik Butik Kutlama Pastaları", priceLabel: "320 TL / Adet", price: 320 },
+      { id: "p11", category: "kisisel", emoji: "🌸", image: "", name: "Botanique & Monogram", desc: "Doğal Yenilebilir Çiçek & Kaligrafi", priceLabel: "1.850 TL'den Başlayan", price: 1850 },
+      { id: "p12", category: "kisisel", emoji: "✨", image: "", name: "Opera & Gala", desc: "Çok Katlı Davet & Altın Varak", priceLabel: "Ön Sipariş", price: 0 },
+
+      { id: "p13", category: "ekmek", emoji: "🌻", image: "", name: "Çavdar & Ay Çekirdeği", desc: "Yoğun Çavdar Oranı, Kavrulmuş Çekirdek, Tok Gövde", priceLabel: "135 TL", price: 135 },
+      { id: "p14", category: "ekmek", emoji: "🌰", image: "", name: "Cevizli & Kuru İncirli", desc: "Kavrulmuş Tam Ceviz, Ege İnciri, Tarçın Dokunuşu", priceLabel: "160 TL", price: 160 },
+      { id: "p15", category: "ekmek", emoji: "🌿", image: "", name: "Karamelize Soğan & Biberiye", desc: "Ekşi Mayalı Hamur, Fırınlanmış Arpacık Soğan, Biberiye", priceLabel: "145 TL", price: 145 },
+      { id: "p16", category: "ekmek", emoji: "🥖", image: "", name: "Country Sourdough", desc: "%80 Taş Değirmen Buğdayı, %20 Tam Buğday, 36 Saat Fermantasyon", priceLabel: "120 TL", price: 120 }
+    ];
+
+    function readLS(key, fallback) {
+      try {
+        const val = localStorage.getItem(key);
+        return val ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
     }
 
-    function toggleCart() {
-      const drawer = document.getElementById('cart-drawer');
-      const backdrop = document.getElementById('cart-backdrop');
-      const isClosed = drawer.classList.contains('translate-x-full');
-      if (isClosed) {
-        drawer.classList.remove('translate-x-full');
-        backdrop.classList.remove('hidden');
-      } else {
-        drawer.classList.add('translate-x-full');
-        backdrop.classList.add('hidden');
+    let products = readLS("vivaldi_products_v2", DEFAULT_PRODUCTS);
+    let slides = readLS("vivaldi_slides_v2", DEFAULT_SLIDES);
+    let orders = readLS("vivaldi_orders_v2", []);
+    let brandLogo = localStorage.getItem("vivaldi_logo_v2") || "";
+    let slogan = localStorage.getItem("vivaldi_slogan_v2") || "Her dilimde bir mevsim, her fırında bir nota.";
+    let activeCategory = "all";
+    let viewMode = "card";
+    let slideIndex = 0;
+    let slideTimer = null;
+
+    function persist() {
+      try {
+        localStorage.setItem("vivaldi_products_v2", JSON.stringify(products));
+        localStorage.setItem("vivaldi_slides_v2", JSON.stringify(slides));
+        localStorage.setItem("vivaldi_orders_v2", JSON.stringify(orders));
+        localStorage.setItem("vivaldi_logo_v2", brandLogo);
+        localStorage.setItem("vivaldi_slogan_v2", slogan);
+      } catch (e) {
+        toast("Depolama sınırı aşıldı. Daha küçük bir görsel seçin.");
       }
     }
 
-    function toggleMobileMenu() {
-      document.getElementById('mobile-menu').classList.toggle('hidden');
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2400);
     }
 
-    function openModal(idx) {
-      const item = sculpturalCakes[idx];
-      document.getElementById('modal-title').textContent = item.title;
-      document.getElementById('modal-subtitle').textContent = item.subtitle;
-      document.getElementById('modal-desc').textContent = item.desc;
-      const modal = document.getElementById('detail-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
 
-    function closeModal() {
-      const modal = document.getElementById('detail-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+    /* Brand UI */
+    function renderBrand() {
+      document.getElementById("announcement-text").textContent = slogan;
+      document.getElementById("footer-slogan").textContent = `“${slogan}”`;
+      document.getElementById("brand-slogan-input").value = slogan;
+
+      const hImg = document.getElementById("header-logo-img");
+      const hSvg = document.getElementById("header-logo-svg");
+      const fImg = document.getElementById("footer-logo-img");
+      const fSvg = document.getElementById("footer-logo-svg");
+      const aImg = document.getElementById("admin-logo-img");
+      const aFb = document.getElementById("admin-logo-fallback");
+      const pImg = document.getElementById("logo-img-preview");
+      const pEmp = document.getElementById("logo-img-empty");
+
+      if (brandLogo) {
+        [hImg, fImg, aImg, pImg].forEach(i => { i.src = brandLogo; i.classList.remove("hidden"); });
+        [hSvg, fSvg, aFb, pEmp].forEach(i => i.classList.add("hidden"));
+      } else {
+        [hImg, fImg, aImg, pImg].forEach(i => { i.src = ""; i.classList.add("hidden"); });
+        [hSvg, fSvg, aFb, pEmp].forEach(i => i.classList.remove("hidden"));
+      }
     }
 
-    function handleOrderSubmit(e) {
+    /* Hero Slider */
+    function renderSlider() {
+      const wrap = document.getElementById("slides-container");
+      const dots = document.getElementById("slider-dots");
+      if (!slides.length) {
+        wrap.innerHTML = `<div class="slide active"><div class="hero-card"><h1 class="hero-title gold-gradient">VIVALDI</h1></div></div>`;
+        dots.innerHTML = "";
+        return;
+      }
+      if (slideIndex >= slides.length) slideIndex = 0;
+
+      wrap.innerHTML = slides.map((s, i) => `
+        <div class="slide ${i === slideIndex ? "active" : ""}">
+          ${s.image ? `<img class="slide-bg" src="${escapeHtml(s.image)}" alt="${escapeHtml(s.title)}" />` : ""}
+          <div class="slide-overlay"></div>
+          <div class="hero-card">
+            <div class="hero-eyebrow">EST. 2024 &bull; ANKARA</div>
+            <h1 class="hero-title gold-gradient">${escapeHtml(s.title)}</h1>
+            <p class="hero-subtitle">${escapeHtml(s.subtitle)}</p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+              <a href="#koleksiyon" class="btn btn-gold">Koleksiyonu Keşfet</a>
+              <a href="#ozel-siparis" class="btn btn-outline" style="color:#faf6ee; border-color:var(--gold);">Özel Sipariş</a>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      dots.innerHTML = slides.map((_, i) => `
+        <button class="slider-dot ${i === slideIndex ? "active" : ""}" onclick="goToSlide(${i})" aria-label="Slayt ${i + 1}"></button>
+      `).join("");
+    }
+
+    function nextSlide() {
+      if (!slides.length) return;
+      slideIndex = (slideIndex + 1) % slides.length;
+      renderSlider();
+      resetSlideTimer();
+    }
+    function prevSlide() {
+      if (!slides.length) return;
+      slideIndex = (slideIndex - 1 + slides.length) % slides.length;
+      renderSlider();
+      resetSlideTimer();
+    }
+    function goToSlide(i) {
+      slideIndex = i;
+      renderSlider();
+      resetSlideTimer();
+    }
+    function resetSlideTimer() {
+      clearInterval(slideTimer);
+      slideTimer = setInterval(() => {
+        if (slides.length > 1) {
+          slideIndex = (slideIndex + 1) % slides.length;
+          renderSlider();
+        }
+      }, 6000);
+    }
+
+    /* Touch Swipe & Desktop Drag Support for Hero Slider */
+    (function initSliderSwipe() {
+      const heroEl = document.getElementById("hero");
+      if (!heroEl) return;
+
+      let startX = 0;
+      let startY = 0;
+      let endX = 0;
+      let endY = 0;
+      let isDragging = false;
+      const SWIPE_THRESHOLD = 40;
+
+      // Touch events (iOS / Android / Tablet)
+      heroEl.addEventListener("touchstart", (e) => {
+        if (!e.touches || !e.touches.length) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        endX = startX;
+        endY = startY;
+      }, { passive: true });
+
+      heroEl.addEventListener("touchmove", (e) => {
+        if (!e.touches || !e.touches.length) return;
+        endX = e.touches[0].clientX;
+        endY = e.touches[0].clientY;
+      }, { passive: true });
+
+      heroEl.addEventListener("touchend", () => {
+        const diffX = startX - endX;
+        const diffY = startY - endY;
+        if (Math.abs(diffX) > SWIPE_THRESHOLD && Math.abs(diffX) > Math.abs(diffY)) {
+          if (diffX > 0) nextSlide();
+          else prevSlide();
+        }
+      }, { passive: true });
+
+      // Mouse drag events (Desktop)
+      heroEl.addEventListener("mousedown", (e) => {
+        if (e.target.closest("a, button")) return;
+        isDragging = true;
+        startX = e.clientX;
+        endX = startX;
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        if (!isDragging) return;
+        endX = e.clientX;
+      });
+
+      window.addEventListener("mouseup", () => {
+        if (!isDragging) return;
+        isDragging = false;
+        const diffX = startX - endX;
+        if (Math.abs(diffX) > SWIPE_THRESHOLD) {
+          if (diffX > 0) nextSlide();
+          else prevSlide();
+        }
+      });
+    })();
+
+    /* Product Catalog */
+    function setCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll("#filter-tabs .filter-tab").forEach((b, i) => {
+        const keys = ["all", "imza", "heykel", "kisisel", "ekmek"];
+        b.classList.toggle("active", keys[i] === cat);
+      });
+      renderProducts();
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      document.getElementById("view-card-btn").classList.toggle("active", mode === "card");
+      document.getElementById("view-list-btn").classList.toggle("active", mode === "list");
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const container = document.getElementById("products-container");
+      container.className = viewMode === "card" ? "products-grid" : "products-list";
+      const list = activeCategory === "all" ? products : products.filter(p => p.category === activeCategory);
+
+      container.innerHTML = list.map(p => `
+        <article class="product-card">
+          <div class="product-thumb">
+            ${p.image
+              ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" />`
+              : `<span class="product-emoji">${escapeHtml(p.emoji || "🍰")}</span>`
+            }
+            <span class="product-badge">${escapeHtml(CAT_LABELS[p.category] || "")}</span>
+          </div>
+          <div class="product-body">
+            <div>
+              <h3 class="product-name">${escapeHtml(p.name)}</h3>
+              <p class="product-desc">${escapeHtml(p.desc)}</p>
+            </div>
+            <div class="product-footer">
+              <span class="product-price">${escapeHtml(p.priceLabel)}</span>
+              <a href="#ozel-siparis" class="btn btn-outline">Özel Sipariş</a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    /* Order Form */
+    function submitOrder(e) {
       e.preventDefault();
-      document.getElementById('order-confirmation').classList.remove('hidden');
+      orders.unshift({
+        id: "o_" + Date.now(),
+        name: document.getElementById("ord-name").value.trim(),
+        phone: document.getElementById("ord-phone").value.trim(),
+        product: document.getElementById("ord-product").value,
+        date: document.getElementById("ord-date").value,
+        note: document.getElementById("ord-note").value.trim(),
+        status: "Bekliyor"
+      });
+      persist();
+      renderAdminOrders();
       e.target.reset();
-      showToast('Sipariş talebiniz alındı!');
+      toast("Özel sipariş talebiniz iletildi.");
     }
 
-    // Initialize
-    renderSignature('all');
-    renderSculptural();
-    renderBespoke();
-    renderBreads();
-    updateCartUI();
+    /* Admin Modal, Auth & Hash Routing (/#admin) */
+    function openAdmin() { document.getElementById("admin-overlay").classList.remove("hidden"); }
+    function closeAdmin(e) {
+      if (!e || e.target.id === "admin-overlay") {
+        document.getElementById("admin-overlay").classList.add("hidden");
+        if (window.location.hash === "#admin") {
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+      }
+    }
+    function checkAdminHash() {
+      if (window.location.hash === "#admin") {
+        openAdmin();
+      }
+    }
+    window.addEventListener("hashchange", checkAdminHash);
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      if (document.getElementById("admin-pass").value === "vivaldi2026") enterAdmin();
+      else toast("Hatalı şifre! (Varsayılan: vivaldi2026)");
+    }
+    function demoLogin() { enterAdmin(); }
+    function enterAdmin() {
+      document.getElementById("admin-login").classList.add("hidden");
+      document.getElementById("admin-dashboard").classList.remove("hidden");
+      renderAdminProducts();
+      renderAdminSlides();
+      renderAdminOrders();
+      renderBrand();
+    }
+    function logoutAdmin() {
+      document.getElementById("admin-dashboard").classList.add("hidden");
+      document.getElementById("admin-login").classList.remove("hidden");
+      document.getElementById("admin-pass").value = "";
+    }
+    function switchAdminTab(tab) {
+      ["products", "slider", "brand", "orders"].forEach(t => {
+        document.getElementById("atab-" + t).classList.toggle("hidden", t !== tab);
+      });
+      document.querySelectorAll("[data-atab]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.atab === tab);
+      });
+    }
+
+    /* Image Upload Helpers */
+    function onFileChange(event, previewId, urlId) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = document.getElementById(previewId);
+        const emp = document.getElementById(previewId.replace("preview", "empty"));
+        img.src = e.target.result;
+        img.dataset.base64 = e.target.result;
+        img.classList.remove("hidden");
+        if (emp) emp.classList.add("hidden");
+        document.getElementById(urlId).value = "";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function onUrlChange(urlId, previewId) {
+      const url = document.getElementById(urlId).value.trim();
+      const img = document.getElementById(previewId);
+      const emp = document.getElementById(previewId.replace("preview", "empty"));
+      if (url) {
+        img.src = url;
+        img.dataset.base64 = "";
+        img.classList.remove("hidden");
+        if (emp) emp.classList.add("hidden");
+      } else {
+        img.src = "";
+        img.dataset.base64 = "";
+        img.classList.add("hidden");
+        if (emp) emp.classList.remove("hidden");
+      }
+    }
+
+    function clearUpload(fileId, urlId, previewId, emptyId) {
+      document.getElementById(fileId).value = "";
+      document.getElementById(urlId).value = "";
+      const img = document.getElementById(previewId);
+      img.src = "";
+      img.dataset.base64 = "";
+      img.classList.add("hidden");
+      document.getElementById(emptyId).classList.remove("hidden");
+    }
+
+    function readUpload(previewId, urlId) {
+      const img = document.getElementById(previewId);
+      if (img.dataset.base64) return img.dataset.base64;
+      return document.getElementById(urlId).value.trim();
+    }
+
+    /* Admin Products */
+    function renderAdminProducts() {
+      document.getElementById("count-products").textContent = products.length;
+      document.getElementById("admin-prod-tbody").innerHTML = products.map(p => `
+        <tr>
+          <td>
+            <div style="display:flex;align-items:center;gap:10px;">
+              ${p.image
+                ? `<img src="${escapeHtml(p.image)}" style="width:40px;height:40px;object-fit:cover;border-radius:6px;border:1px solid var(--gold);" />`
+                : `<span style="font-size:22px;width:40px;text-align:center;">${escapeHtml(p.emoji || "🍰")}</span>`
+              }
+              <strong>${escapeHtml(p.name)}</strong>
+            </div>
+          </td>
+          <td>${escapeHtml(CAT_LABELS[p.category] || p.category)}</td>
+          <td>${escapeHtml(p.priceLabel)}</td>
+          <td style="text-align:right;white-space:nowrap;">
+            <button class="btn btn-outline" style="padding:5px 10px;font-size:12px;" onclick="editProduct('${p.id}')">Düzenle</button>
+            <button class="btn btn-danger" style="padding:5px 10px;font-size:12px;" onclick="deleteProduct('${p.id}')">Sil</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function saveProduct(e) {
+      e.preventDefault();
+      const id = document.getElementById("prod-id").value;
+      const old = id ? products.find(p => p.id === id) : null;
+      const data = {
+        id: id || "p_" + Date.now(),
+        name: document.getElementById("prod-name").value.trim(),
+        category: document.getElementById("prod-cat").value,
+        priceLabel: document.getElementById("prod-price-label").value.trim(),
+        price: Number(document.getElementById("prod-price").value) || 0,
+        desc: document.getElementById("prod-desc").value.trim(),
+        emoji: old ? old.emoji : "🍰",
+        image: readUpload("prod-img-preview", "prod-img-url")
+      };
+      if (id) {
+        const idx = products.findIndex(p => p.id === id);
+        if (idx > -1) products[idx] = data;
+        toast("Ürün güncellendi.");
+      } else {
+        products.push(data);
+        toast("Yeni ürün eklendi.");
+      }
+      persist();
+      resetProdForm();
+      renderProducts();
+      renderAdminProducts();
+    }
+
+    function editProduct(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("prod-id").value = p.id;
+      document.getElementById("prod-name").value = p.name;
+      document.getElementById("prod-cat").value = p.category;
+      document.getElementById("prod-price-label").value = p.priceLabel;
+      document.getElementById("prod-price").value = p.price || "";
+      document.getElementById("prod-desc").value = p.desc;
+      clearUpload("prod-img-file", "prod-img-url", "prod-img-preview", "prod-img-empty");
+      if (p.image) {
+        const img = document.getElementById("prod-img-preview");
+        img.src = p.image;
+        img.dataset.base64 = p.image.startsWith("data:") ? p.image : "";
+        if (!p.image.startsWith("data:")) document.getElementById("prod-img-url").value = p.image;
+        img.classList.remove("hidden");
+        document.getElementById("prod-img-empty").classList.add("hidden");
+      }
+      document.getElementById("prod-form-title").textContent = "Ürünü Düzenle";
+      document.getElementById("prod-cancel-btn").classList.remove("hidden");
+    }
+
+    function resetProdForm() {
+      document.getElementById("prod-id").value = "";
+      document.getElementById("prod-name").value = "";
+      document.getElementById("prod-price-label").value = "";
+      document.getElementById("prod-price").value = "";
+      document.getElementById("prod-desc").value = "";
+      clearUpload("prod-img-file", "prod-img-url", "prod-img-preview", "prod-img-empty");
+      document.getElementById("prod-form-title").textContent = "Yeni Ürün Ekle";
+      document.getElementById("prod-cancel-btn").classList.add("hidden");
+    }
+
+    function deleteProduct(id) {
+      products = products.filter(p => p.id !== id);
+      persist();
+      renderProducts();
+      renderAdminProducts();
+      toast("Ürün silindi.");
+    }
+
+    /* Admin Slides */
+    function renderAdminSlides() {
+      document.getElementById("count-slides").textContent = slides.length;
+      document.getElementById("admin-slides-list").innerHTML = slides.map((s, i) => `
+        <div class="info-card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="thumb-preview" style="width:92px;height:56px;background:var(--green);">
+              ${s.image ? `<img src="${escapeHtml(s.image)}" />` : `<span style="color:var(--gold-light);font-size:11px;">Slayt ${i + 1}</span>`}
+            </div>
+            <div>
+              <strong class="serif">${escapeHtml(s.title)}</strong>
+              <div style="font-size:12px;color:var(--text-muted);">${escapeHtml(s.subtitle)}</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-outline" style="padding:5px 10px;" onclick="moveSlide(${i}, -1)">↑</button>
+            <button class="btn btn-outline" style="padding:5px 10px;" onclick="moveSlide(${i}, 1)">↓</button>
+            <button class="btn btn-outline" style="padding:5px 10px;" onclick="editSlide('${s.id}')">Düzenle</button>
+            <button class="btn btn-danger" style="padding:5px 10px;" onclick="deleteSlide('${s.id}')">Sil</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function saveSlide(e) {
+      e.preventDefault();
+      const id = document.getElementById("slide-id").value;
+      const data = {
+        id: id || "s_" + Date.now(),
+        title: document.getElementById("slide-title").value.trim(),
+        subtitle: document.getElementById("slide-subtitle").value.trim(),
+        image: readUpload("slide-img-preview", "slide-img-url")
+      };
+      if (id) {
+        const idx = slides.findIndex(s => s.id === id);
+        if (idx > -1) slides[idx] = data;
+        toast("Slayt güncellendi.");
+      } else {
+        slides.push(data);
+        toast("Yeni slayt eklendi.");
+      }
+      persist();
+      resetSlideForm();
+      renderSlider();
+      renderAdminSlides();
+    }
+
+    function editSlide(id) {
+      const s = slides.find(x => x.id === id);
+      if (!s) return;
+      document.getElementById("slide-id").value = s.id;
+      document.getElementById("slide-title").value = s.title;
+      document.getElementById("slide-subtitle").value = s.subtitle;
+      clearUpload("slide-img-file", "slide-img-url", "slide-img-preview", "slide-img-empty");
+      if (s.image) {
+        const img = document.getElementById("slide-img-preview");
+        img.src = s.image;
+        img.dataset.base64 = s.image.startsWith("data:") ? s.image : "";
+        if (!s.image.startsWith("data:")) document.getElementById("slide-img-url").value = s.image;
+        img.classList.remove("hidden");
+        document.getElementById("slide-img-empty").classList.add("hidden");
+      }
+      document.getElementById("slide-form-title").textContent = "Slaytı Düzenle";
+      document.getElementById("slide-cancel-btn").classList.remove("hidden");
+    }
+
+    function resetSlideForm() {
+      document.getElementById("slide-id").value = "";
+      document.getElementById("slide-title").value = "";
+      document.getElementById("slide-subtitle").value = "";
+      clearUpload("slide-img-file", "slide-img-url", "slide-img-preview", "slide-img-empty");
+      document.getElementById("slide-form-title").textContent = "Yeni Slayt Ekle";
+      document.getElementById("slide-cancel-btn").classList.add("hidden");
+    }
+
+    function moveSlide(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= slides.length) return;
+      const tmp = slides[idx];
+      slides[idx] = slides[target];
+      slides[target] = tmp;
+      persist();
+      renderSlider();
+      renderAdminSlides();
+    }
+
+    function deleteSlide(id) {
+      slides = slides.filter(s => s.id !== id);
+      persist();
+      renderSlider();
+      renderAdminSlides();
+      toast("Slayt silindi.");
+    }
+
+    /* Admin Brand */
+    function saveBrand(e) {
+      e.preventDefault();
+      slogan = document.getElementById("brand-slogan-input").value.trim();
+      const uploadedLogo = readUpload("logo-img-preview", "logo-img-url");
+      if (uploadedLogo) brandLogo = uploadedLogo;
+      persist();
+      renderBrand();
+      toast("Logo ve marka ayarları güncellendi.");
+    }
+
+    function resetLogo() {
+      brandLogo = "";
+      clearUpload("logo-img-file", "logo-img-url", "logo-img-preview", "logo-img-empty");
+      persist();
+      renderBrand();
+      toast("Varsayılan Vivaldi SVG logosuna dönüldü.");
+    }
+
+    /* Admin Orders */
+    function renderAdminOrders() {
+      document.getElementById("count-orders").textContent = orders.length;
+      const wrap = document.getElementById("admin-orders-list");
+      if (!orders.length) {
+        wrap.innerHTML = `<p style="text-align:center;color:var(--text-muted);padding:30px;">Henüz sipariş talebi bulunmuyor.</p>`;
+        return;
+      }
+      wrap.innerHTML = orders.map(o => `
+        <div class="info-card" style="padding:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;">
+          <div>
+            <strong>${escapeHtml(o.name)}</strong> &bull; <span style="font-size:12px;color:var(--text-muted);">${escapeHtml(o.phone)} &bull; ${escapeHtml(o.date)}</span>
+            <div style="font-size:13px;margin-top:4px;">${escapeHtml(o.product)}</div>
+            ${o.note ? `<div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Not: ${escapeHtml(o.note)}</div>` : ""}
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="btn btn-outline" style="padding:4px 10px;font-size:11px;">${escapeHtml(o.status)}</span>
+            <button class="btn btn-primary" style="padding:5px 10px;font-size:12px;" onclick="approveOrder('${o.id}')">Onayla</button>
+            <button class="btn btn-danger" style="padding:5px 10px;font-size:12px;" onclick="deleteOrder('${o.id}')">Sil</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function approveOrder(id) {
+      const o = orders.find(x => x.id === id);
+      if (o) o.status = "Onaylandı";
+      persist();
+      renderAdminOrders();
+      toast("Sipariş onaylandı.");
+    }
+
+    function deleteOrder(id) {
+      orders = orders.filter(x => x.id !== id);
+      persist();
+      renderAdminOrders();
+      toast("Sipariş silindi.");
+    }
+
+    /* Boot */
+    renderBrand();
+    renderSlider();
+    resetSlideTimer();
+    renderProducts();
+    renderAdminProducts();
+    renderAdminSlides();
+    renderAdminOrders();
+    checkAdminHash();
   </script>
 </body>
 </html>
